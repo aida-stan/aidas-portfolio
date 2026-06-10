@@ -8,8 +8,34 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
+  --font-sans: var(--font-satoshi);
   --font-mono: var(--font-geist-mono);
+
+  /* Grey scale — from Figma Master doc */
+  --color-gray-50: #fafafa;
+  --color-gray-100: #f5f5f5;
+  --color-gray-200: #e5e5e5;
+  --color-gray-300: #d4d4d4;
+  --color-gray-400: #a3a3a3;
+  --color-gray-500: #737373;
+  --color-gray-600: #525252;
+  --color-gray-700: #404040;
+  --color-gray-800: #262626;
+  --color-gray-900: #171717;
+  --color-gray-1000: #0a0a0a;
+
+  /* Accent scale — from Figma Master doc */
+  --color-accent-50: #fffdec;
+  --color-accent-100: #fef9c3;
+  --color-accent-200: #fef08a;
+  --color-accent-300: #ffe355;
+  --color-accent-400: #ffd500;
+  --color-accent-500: #fdc500;
+  --color-accent-600: #f4b812;
+  --color-accent-700: #e3a600;
+  --color-accent-800: #de9507;
+  --color-accent-900: #d48c00;
+  --color-accent-1000: #c07f00;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -22,5 +48,4 @@
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
 }
