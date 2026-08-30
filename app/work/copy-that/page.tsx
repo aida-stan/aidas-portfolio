@@ -17,7 +17,7 @@ import { CopyThatProjectEntranceAnimation } from "@/components/sections/copy-tha
 import { SectionSeparator } from "@/components/ui/SectionSeparator";
 
 export const metadata: Metadata = {
-  title: "Copy That! Checkout Redesign — Case Study | Aida Stan",
+  title: "Copy That! Checkout Redesign — Case Study",
   description:
     "Redesign checkout pages for visual quality and cohesion, improve clarity, hierarchy, overall flow & conversion",
 };

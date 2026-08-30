@@ -115,3 +115,21 @@ _Avoid_: Intro section, project intro, case study intro
 **Top Nav**:
 The sticky site-wide header — logo, in-page section links, and primary call-to-action on desktop; hamburger drawer on mobile. Lives in `layout.tsx` so every page shares it. Hides on scroll down and reappears on scroll up.
 _Avoid_: Navbar, header, navigation bar
+
+## Site identity
+
+**Site title**:
+The public name of the site: "Aida's Portfolio". The homepage page title is the site title alone.
+_Avoid_: Aida Stan as the site name, Create Next App
+
+**Page title**:
+The title of an individual page. Inner pages are `{page name} | Aida's Portfolio`. Case studies keep a descriptive page name (e.g. "Catalina Geru Jewelry — Case Study") and do not suffix with "Aida Stan".
+_Avoid_: Aida Stan suffix, dual branding in the title
+
+**Site URL**:
+The public address of the site: https://aidastan.design
+_Avoid_: workers.dev, localhost as the public origin
+
+**Favicon**:
+The circular portrait of Aida used as the site icon in browser tabs and search results — the same mark as the Top Nav logo.
+_Avoid_: default Next.js favicon, square uncropped photo

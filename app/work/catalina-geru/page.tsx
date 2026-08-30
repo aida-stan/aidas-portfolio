@@ -21,7 +21,7 @@ import { CatalinaGeruWireframing } from "@/components/sections/catalina-geru/Wir
 import { SectionSeparator } from "@/components/ui/SectionSeparator";
 
 export const metadata: Metadata = {
-  title: "Catalina Geru Jewelry — Case Study | Aida Stan",
+  title: "Catalina Geru Jewelry — Case Study",
   description:
     "End-to-end redesign and brand refresh of an accessible e-commerce website for an emerging jewelry brand.",
 };

@@ -15,7 +15,7 @@ import { HorisonMarketingOtherCaseStudies } from "@/components/sections/horison-
 import { SectionSeparator } from "@/components/ui/SectionSeparator";
 
 export const metadata: Metadata = {
-  title: "Horison Marketing — Case Study | Aida Stan",
+  title: "Horison Marketing — Case Study",
   description:
     "Replacing fragmented Google Sheets with a scalable platform for AI-assisted fulfillment, QA, and client collaboration",
 };
