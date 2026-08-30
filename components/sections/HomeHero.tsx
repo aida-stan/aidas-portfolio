@@ -6,7 +6,7 @@ import { TitleUnderline } from "@/components/ui/icons/TitleUnderline";
 
 export function HomeHero() {
   return (
-    <section className="bg-gray-50 pb-12 lg:py-16">
+    <section id="top" className="bg-gray-50 pb-12 lg:py-16">
       <div className="relative h-70 w-full lg:hidden">
         <Image
           src="/images/aida-profile.jpg"
@@ -31,12 +31,15 @@ export function HomeHero() {
             />
           </div>
 
-          <div className="flex w-full flex-1 flex-col gap-8 lg:max-w-xl lg:gap-9">
+          <div className="flex w-full flex-1 flex-col gap-4 lg:max-w-xl lg:gap-9">
             <div>
               <h1 className="text-3xl font-bold text-gray-1000 lg:text-4xl">
                 Outcome Driven Design
               </h1>
-              <TitleUnderline className="mt-1 hidden h-2.5 w-full max-w-sm lg:block" />
+              <TitleUnderline
+                delay
+                className="mt-1 hidden h-2.5 w-full max-w-sm lg:block"
+              />
             </div>
 
             <div className="flex flex-col gap-2 text-lg text-gray-800 lg:text-xl">

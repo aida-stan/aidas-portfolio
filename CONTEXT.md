@@ -65,3 +65,53 @@ _Avoid_: Theme color, CSS variable, swatch
 **Type token**:
 A repeated typography pattern (size, weight, tracking on a single element). Snapped to Tailwind's type scale; abstracted via `@apply` in `globals.css` when it appears more than twice.
 _Avoid_: Text style, font class, typography utility
+
+## Media interaction
+
+**Carousel**:
+A horizontally scrollable sequence of slides — image galleries, case-study media rows, testimonial strips. Implemented with Swiper in client components (`"use client"`).
+_Avoid_: Slider, slideshow, image slider
+
+**Lightbox**:
+A full-screen overlay for enlarging images and navigating between them in a gallery. Implemented with PhotoSwipe in client components (`"use client"`).
+_Avoid_: Modal gallery, image popup, zoom overlay
+
+**Swiper**:
+The carousel library for all slide-based UI (`swiper` on npm). Import base styles from `swiper/css` and any module CSS (e.g. `swiper/css/navigation`, `swiper/css/pagination`) alongside the matching JS modules. Do not add alternate carousel libraries.
+_Avoid_: React carousel, slick, embla
+
+**PhotoSwipe**:
+The lightbox library for all image zoom and gallery overlays (`photoswipe` on npm). Import `photoswipe/style.css` where the lightbox is initialised. Do not add alternate lightbox libraries.
+_Avoid_: Fancybox, GLightbox, react-image-lightbox
+
+## Case studies
+
+**Case study**:
+A long-form project write-up — one bespoke page per project, not a shared template. Each case study may reuse shared UI (`BentoTile`, `ImageLightboxGallery`, `Button`, etc.) but section composition and layout are decided per project.
+_Avoid_: Case study template, project page template
+
+**Case study route**:
+A case study page lives at `app/work/<slug>/page.tsx` (e.g. `/work/catalina-geru`). Linked from the homepage Case Studies section via each card's `href`.
+_Avoid_: `/case-studies/`, dynamic `[slug]` route
+
+**Case study section**:
+A block within a case study page — cover, problem, solution, etc. Implemented under `components/sections/<slug>/` (e.g. `catalina-geru/Cover.tsx`), not in the generic `components/sections/` root. Wired into that case study's page file only.
+_Avoid_: Shared case study section, generic template section
+
+**Case study assets**:
+Raster images for a case study live under `public/images/<slug>/`, grouped by section (`cover/`, `problem/`, etc.). Each section that supports lightbox keeps display exports at the section root and full-resolution exports in a `full/` subfolder — same filenames in both.
+_Avoid_: Flat `public/images/` dump, single-resolution export
+
+**Cover section**:
+The first visual block on a case study — often full-bleed imagery with no inner `max-w-*` container. May show different content at mobile vs desktop (e.g. fewer images on mobile, not just reflowed layout). Clickable images open the `full/` export in the lightbox.
+_Avoid_: Case study header, banner section, intro imagery
+
+**Hero section**:
+The project overview block after the cover — logo, tags, title, overview copy, and project meta (role, timeframe, etc.). Distinct from Cover. Quick Jump follows immediately after.
+_Avoid_: Intro section, project intro, case study intro
+
+## Site chrome
+
+**Top Nav**:
+The sticky site-wide header — logo, in-page section links, and primary call-to-action on desktop; hamburger drawer on mobile. Lives in `layout.tsx` so every page shares it. Hides on scroll down and reappears on scroll up.
+_Avoid_: Navbar, header, navigation bar

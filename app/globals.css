@@ -3,6 +3,26 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
+  --header-height: 64px;
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --header-height: 84px;
+  }
+}
+
+html,
+body {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--header-height);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html,
+  body {
+    scroll-behavior: auto;
+  }
 }
 
 @theme inline {
@@ -10,11 +30,13 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-satoshi);
   --font-mono: var(--font-geist-mono);
+  --font-cursive: var(--font-swanky);
 
   /* Grey scale — from Figma Master doc */
   --color-gray-50: #fafafa;
   --color-gray-100: #f5f5f5;
   --color-gray-200: #e5e5e5;
+  --color-gray-250: #d9d9d9;
   --color-gray-300: #d4d4d4;
   --color-gray-400: #a3a3a3;
   --color-gray-500: #737373;
@@ -36,6 +58,12 @@
   --color-accent-800: #de9507;
   --color-accent-900: #d48c00;
   --color-accent-1000: #c07f00;
+
+  /* Semantic — from Figma Master doc */
+  --color-success: #16a34a;
+  --color-error: #991b1b;
+
+  --transition-duration-800: 800ms;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -48,4 +76,57 @@
 body {
   background: var(--background);
   color: var(--foreground);
+}
+
+@utility section-noise {
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.35;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-repeat: repeat;
+    background-size: 180px 180px;
+  }
+}
+
+.tools-logo-carousel .swiper-wrapper {
+  transition-timing-function: linear !important;
+}
+
+@utility title-underline-draw {
+  clip-path: inset(0 100% 0 0);
+  transition-property: clip-path;
+  transition-duration: 800ms;
+  transition-timing-function: ease-out;
+}
+
+@utility title-underline-drawn {
+  clip-path: inset(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .title-underline-draw {
+    clip-path: inset(0);
+    transition: none;
+  }
+}
+
+@utility tool-logo-box {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(
+    145deg,
+    rgb(255 255 255 / 0.14) 0%,
+    rgb(255 255 255 / 0.06) 55%,
+    rgb(255 255 255 / 0.03) 100%
+  );
+  border: 1px solid rgb(255 255 255 / 0.16);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.22),
+    0 8px 24px rgb(0 0 0 / 0.18);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
 }

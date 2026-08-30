@@ -3,14 +3,27 @@ import { cn } from "@/lib/utils";
 
 type ButtonVariant = "primary" | "secondary";
 
-type ButtonProps = {
+type ButtonBaseProps = {
   children: ReactNode;
   icon?: ReactNode;
   variant?: ButtonVariant;
-  href?: string;
   className?: string;
   disabled?: boolean;
+  target?: string;
+  rel?: string;
 };
+
+type ButtonAsLinkProps = ButtonBaseProps & {
+  href: string;
+  type?: never;
+};
+
+type ButtonAsButtonProps = ButtonBaseProps & {
+  href?: undefined;
+  type?: "button" | "submit";
+};
+
+type ButtonProps = ButtonAsLinkProps | ButtonAsButtonProps;
 
 const variantClasses: Record<ButtonVariant, string> = {
   primary: "bg-accent-900 text-accent-50 font-black hover:bg-accent-800",
@@ -26,30 +39,52 @@ export function Button({
   children,
   icon,
   variant = "primary",
-  href = "#",
+  href,
+  type = "button",
   className,
   disabled = false,
+  target,
+  rel,
 }: ButtonProps) {
   const classes = cn(
-    "flex w-full flex-1 items-center justify-center gap-2 rounded-lg px-10 py-3 text-base",
+    "flex w-full flex-1 items-center justify-center gap-2 rounded-lg px-10 py-3 text-base cursor-pointer",
     disabled ? disabledVariantClasses[variant] : variantClasses[variant],
-    disabled && "cursor-not-allowed",
+    disabled && "cursor-not-allowed opacity-70",
     className,
   );
 
-  if (disabled) {
+  if (href != null) {
+    if (disabled) {
+      return (
+        <button
+          type="button"
+          disabled
+          className={classes}>
+          {children}
+          {icon}
+        </button>
+      );
+    }
+
     return (
-      <button type="button" disabled className={classes}>
+      <a
+        href={href}
+        target={target}
+        rel={rel}
+        className={classes}>
         {children}
         {icon}
-      </button>
+      </a>
     );
   }
 
   return (
-    <a href={href} className={classes}>
+    <button
+      type={type}
+      disabled={disabled}
+      className={classes}>
       {children}
       {icon}
-    </a>
+    </button>
   );
 }
