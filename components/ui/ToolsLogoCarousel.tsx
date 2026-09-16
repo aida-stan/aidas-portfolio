@@ -1,12 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import {
-  useEffect,
-  useRef,
-  useState,
-  type PointerEvent as ReactPointerEvent,
-} from "react";
+import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
 
 import { cn } from "@/lib/utils";
 
@@ -132,11 +127,7 @@ export function ToolsLogoCarousel() {
       const dt = Math.min((now - lastTime) / 1000, 0.05);
       lastTime = now;
 
-      if (
-        !draggingRef.current &&
-        !pausedRef.current &&
-        !reducedMotionRef.current
-      ) {
+      if (!draggingRef.current && !pausedRef.current && !reducedMotionRef.current) {
         let velocity = velocityRef.current;
 
         // Ease flings back toward the base crawl speed (leftward).
@@ -211,10 +202,7 @@ export function ToolsLogoCarousel() {
     applyTransform();
 
     const instantVelocity = dx / dt;
-    velocityRef.current = Math.max(
-      -MAX_FLING_SPEED_PX_S,
-      Math.min(MAX_FLING_SPEED_PX_S, instantVelocity),
-    );
+    velocityRef.current = Math.max(-MAX_FLING_SPEED_PX_S, Math.min(MAX_FLING_SPEED_PX_S, instantVelocity));
 
     lastPointerXRef.current = event.clientX;
     lastPointerTimeRef.current = now;
@@ -260,7 +248,7 @@ export function ToolsLogoCarousel() {
   return (
     <div
       className={cn(
-        "tools-logo-carousel touch-pan-y px-5 lg:px-10",
+        "tools-logo-carousel touch-pan-y pt-8 px-5 lg:px-10",
         isDragging ? "cursor-grabbing" : "cursor-grab",
       )}
       role="group"
@@ -269,8 +257,7 @@ export function ToolsLogoCarousel() {
       onPointerDown={onTrackPointerDown}
       onPointerMove={onTrackPointerMove}
       onPointerUp={onTrackPointerUp}
-      onPointerCancel={onTrackPointerUp}
-    >
+      onPointerCancel={onTrackPointerUp}>
       <span className="sr-only">
         {isPaused
           ? "Carousel paused. Click to resume, or drag to scrub."
@@ -278,15 +265,13 @@ export function ToolsLogoCarousel() {
       </span>
       <div
         ref={trackRef}
-        className="tools-logo-marquee flex w-max will-change-transform"
-      >
+        className="tools-logo-marquee flex w-max will-change-transform">
         {[0, 1].map((copy) => (
           <div
             key={copy}
             ref={copy === 0 ? setRef : undefined}
             className="flex shrink-0 gap-10 pr-10"
-            aria-hidden={copy === 1}
-          >
+            aria-hidden={copy === 1}>
             {tools.map((tool, index) => {
               const key = `${copy}-${index}`;
               const isOpen = openKey === key;
@@ -295,19 +280,13 @@ export function ToolsLogoCarousel() {
                 <div
                   key={key}
                   className={cn("tools-logo-item shrink-0", isOpen && "is-open")}
-                  aria-label={copy === 0 ? tool.name : undefined}
-                >
+                  aria-label={copy === 0 ? tool.name : undefined}>
                   <div
                     data-tool-key={key}
-                    className={cn(
-                      "tool-logo relative select-none",
-                      isOpen && "is-open",
-                    )}
-                  >
+                    className={cn("tool-logo relative select-none", isOpen && "is-open")}>
                     <span
                       className="tool-tooltip text-xs leading-none font-medium whitespace-nowrap text-white"
-                      aria-hidden="true"
-                    >
+                      aria-hidden="true">
                       {tool.name}
                     </span>
                     <div className="tool-logo-box flex size-20 items-center justify-center rounded-2xl">
