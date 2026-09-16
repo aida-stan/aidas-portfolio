@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { ImageLightboxGallery } from "@/components/ui/ImageLightboxGallery";
+import { TiltChip } from "@/components/ui/TiltChip";
 import { cn } from "@/lib/utils";
 
 const containerClassName = "mx-auto w-full max-w-xl px-5 lg:max-w-6xl lg:px-10";
@@ -65,7 +66,7 @@ function BeforeScreenshot({
         data-pswp-width={image.fullWidth}
         data-pswp-height={image.fullHeight}
         aria-label={`View ${image.alt}`}
-        className="block overflow-hidden rounded-lg border border-gray-200 shadow-[0_4px_4px_rgba(0,0,0,0.25)] transition-opacity hover:opacity-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-1000 lg:shadow-[0_1px_2px_rgba(0,0,0,0.3),0_1px_3px_1px_rgba(0,0,0,0.15)]"
+        className="block rounded-lg border border-gray-200 shadow-elevation-2 transition-opacity hover:opacity-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-1000"
       >
         <Image
           src={image.src}
@@ -73,11 +74,15 @@ function BeforeScreenshot({
           width={image.width}
           height={image.height}
           sizes={sizes}
-          className="h-auto w-full"
+          className="h-auto w-full rounded-lg"
         />
       </a>
-      <figcaption className="absolute bottom-[calc(100%-6px)] left-1/2 z-10 -translate-x-1/2 whitespace-nowrap rounded-lg border border-accent-1000 bg-white px-3 py-2 font-cursive text-2xl text-gray-700 lg:shadow-[0_1px_3px_rgba(0,0,0,0.3),0_4px_8px_3px_rgba(0,0,0,0.15)]">
-        {caption}
+      <figcaption className="absolute bottom-[calc(100%-6px)] left-1/2 z-10 -translate-x-1/2">
+        <TiltChip>
+          <span className="inline-flex whitespace-nowrap rounded-lg border border-accent-1000 bg-white px-3 py-2 font-cursive text-2xl text-gray-700 lg:shadow-elevation-3">
+            {caption}
+          </span>
+        </TiltChip>
       </figcaption>
     </figure>
   );
@@ -85,10 +90,10 @@ function BeforeScreenshot({
 
 export function CopyThatProblem() {
   return (
-    <section className="overflow-visible bg-white pb-16 lg:pb-20">
+    <section id="problem" className="overflow-visible bg-white pb-16 lg:pb-20">
       <div className="overflow-visible bg-accent-50 py-6 lg:py-10">
         <div className={cn("relative overflow-visible", containerClassName)}>
-          <h2 className="text-5xl font-bold text-gray-1000">Problem</h2>
+          <h2 className="title-band-full">Problem</h2>
           <Image
             src="/images/copy-that/problem/problem-arrow.svg"
             alt=""
@@ -101,7 +106,7 @@ export function CopyThatProblem() {
       </div>
 
       <div className={containerClassName}>
-        <p className="mx-auto max-w-xl pt-8 text-lg text-gray-700 lg:pt-12 lg:text-xl">
+        <p className="mx-auto max-w-xl pt-8 body-copy lg:pt-12">
           The original pages were functional, but they were closer to content
           outlines than polished product experiences. The information was there,
           but it was presented in a summarized, text-heavy format that placed
@@ -122,7 +127,7 @@ export function CopyThatProblem() {
                         {problem.title}
                       </h3>
                     </div>
-                    <p className="text-lg text-gray-700 lg:text-xl">
+                    <p className="body-copy">
                       {problem.description}
                     </p>
                   </div>

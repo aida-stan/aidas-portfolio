@@ -50,8 +50,8 @@ type GoalItemProps = {
 function GoalItem({ title, children }: GoalItemProps) {
   return (
     <div className="flex flex-col gap-2">
-      <h4 className="text-xl font-bold text-gray-600">{title}</h4>
-      <div className="flex flex-col gap-4 text-lg text-gray-700">{children}</div>
+      <h3 className="text-2xl font-bold text-gray-800">{title}</h3>
+      <div className="flex flex-col gap-4 body-copy">{children}</div>
     </div>
   );
 }
@@ -77,10 +77,10 @@ function GoalsBlock({ image, imageFirstOnDesktop = false, children }: GoalsBlock
 
 export function CatalinaGeruGoals() {
   return (
-    <section className="bg-white pb-16 lg:pb-20">
+    <section id="goals" className="bg-white pb-16 lg:pb-20">
       <div className="bg-accent-50 py-6 lg:py-10">
         <div className={containerClassName}>
-          <h2 className="text-4xl font-bold text-gray-1000">Goals</h2>
+          <h2 className="title-band-full">Goals</h2>
         </div>
       </div>
 

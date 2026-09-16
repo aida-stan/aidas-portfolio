@@ -21,7 +21,7 @@ const findings = [
 ] as const;
 
 function BulletList({ children }: { children: ReactNode }) {
-  return <ul className="list-disc space-y-2 pl-6 text-lg text-gray-800 lg:text-gray-700">{children}</ul>;
+  return <ul className="list-disc space-y-2 pl-6 body-copy">{children}</ul>;
 }
 
 export function CatalinaGeruUsabilityTesting() {
@@ -39,7 +39,7 @@ export function CatalinaGeruUsabilityTesting() {
           aria-hidden
           className="h-14 w-9 shrink-0 rotate-180 lg:h-[65px]"
         />
-        <h2 className="text-3xl font-bold text-gray-1000 lg:text-4xl">Usability Testing</h2>
+        <h2 className="title-band-short">Usability Testing</h2>
       </div>
 
       <div className={`pt-8 lg:pt-12 ${containerClassName}`}>
@@ -49,7 +49,7 @@ export function CatalinaGeruUsabilityTesting() {
           <div className="flex w-full flex-col gap-12 lg:max-w-[600px] lg:gap-12">
             <div className="flex flex-col gap-3">
               <h3 className="text-2xl font-bold text-gray-1000 lg:text-3xl">Lo-fi prototypes</h3>
-              <p className="text-lg text-gray-800 lg:text-gray-700">
+              <p className="body-copy">
                 I tested the low-fidelity prototypes with the stakeholders weekly to get feedback on the functionality,
                 content, and interactivity of the product.
               </p>
@@ -58,7 +58,7 @@ export function CatalinaGeruUsabilityTesting() {
             <div className="flex flex-col gap-8">
               <div className="flex flex-col gap-3">
                 <h3 className="text-2xl font-bold text-gray-1000 lg:text-3xl">Moderated user testing</h3>
-                <p className="text-lg text-gray-800 lg:text-gray-700">
+                <p className="body-copy">
                   Tested the prototypes with <span className="font-bold">16 people</span>. More than half of the testing
                   was done remotely, while the rest was in-person. While the sample size was small, the participants
                   were selected to match the real customers of the brand.

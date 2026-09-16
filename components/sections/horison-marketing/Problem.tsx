@@ -30,10 +30,10 @@ const problems = [
 
 export function HorisonMarketingProblem() {
   return (
-    <section className="overflow-visible bg-white pb-16 lg:pb-20">
+    <section id="problem" className="overflow-visible bg-white pb-16 lg:pb-20">
       <div className="overflow-visible bg-accent-50 py-6 lg:py-10">
         <div className={cn("relative overflow-visible", containerClassName)}>
-          <h2 className="text-5xl font-bold text-gray-1000">Problem</h2>
+          <h2 className="title-band-full">Problem</h2>
           <Image
             src="/images/horison/problem/problem-arrow.svg"
             alt=""
@@ -51,7 +51,7 @@ export function HorisonMarketingProblem() {
           containerClassName,
         )}
       >
-        <div className="mx-auto flex max-w-xl flex-col gap-3 text-lg text-gray-700 lg:gap-4 lg:text-xl">
+        <div className="mx-auto flex max-w-xl flex-col gap-3 body-copy lg:gap-4">
           <p>
             Horison&apos;s operational workflows had evolved organically across
             departments, with key knowledge scattered among founders, managers,
@@ -79,7 +79,7 @@ export function HorisonMarketingProblem() {
                   {problem.title}
                 </h3>
               </div>
-              <div className="flex flex-col gap-4 text-lg text-gray-700 lg:text-xl">
+              <div className="flex flex-col gap-4 body-copy">
                 {problem.paragraphs.map((paragraph) => (
                   <p key={paragraph}>{paragraph}</p>
                 ))}

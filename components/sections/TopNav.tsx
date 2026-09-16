@@ -45,6 +45,11 @@ export function TopNav() {
   }, []);
 
   useEffect(() => {
+    document.documentElement.toggleAttribute("data-header-hidden", !visible);
+    return () => document.documentElement.removeAttribute("data-header-hidden");
+  }, [visible]);
+
+  useEffect(() => {
     document.body.style.overflow = menuOpen ? "hidden" : "";
     return () => {
       document.body.style.overflow = "";
@@ -105,7 +110,7 @@ export function TopNav() {
                 variant="primary"
                 href="/#contact"
                 className="w-auto flex-none px-10">
-                Book a Call
+                Get in touch
               </Button>
             </div>
 

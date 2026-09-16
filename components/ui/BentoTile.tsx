@@ -36,7 +36,7 @@ function ProgrammaticBentoTile({
       type="button"
       onClick={() => openLightbox(lightboxIndex)}
       className={cn(
-        "block w-full overflow-hidden rounded-2xl transition-opacity hover:opacity-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-1000",
+        "block w-full cursor-zoom-in overflow-hidden rounded-2xl transition-opacity hover:opacity-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-1000",
         className,
       )}
       aria-label={`View ${alt}`}
@@ -87,7 +87,7 @@ export function BentoTile({
       data-pswp-width={fullWidth}
       data-pswp-height={fullHeight}
       className={cn(
-        "block w-full overflow-hidden rounded-2xl transition-opacity hover:opacity-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-1000",
+        "block w-full cursor-zoom-in overflow-hidden rounded-2xl transition-opacity hover:opacity-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-1000",
         className,
       )}
       aria-label={`View ${alt}`}

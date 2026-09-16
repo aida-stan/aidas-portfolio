@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { TiltChip } from "@/components/ui/TiltChip";
 
 const containerClassName = "mx-auto w-full max-w-xl px-5 lg:max-w-6xl lg:px-10";
 
@@ -11,7 +12,7 @@ function ResearchCard({ title, children }: ResearchCardProps) {
   return (
     <article className="flex h-full flex-col gap-4 rounded-2xl border border-accent-700 bg-white px-6 py-8 lg:gap-5 lg:p-10">
       <h3 className="text-xl font-bold text-gray-800">{title}</h3>
-      <div className="flex flex-col gap-5 text-lg text-gray-700">{children}</div>
+      <div className="flex flex-col gap-5 body-copy">{children}</div>
     </article>
   );
 }
@@ -33,7 +34,7 @@ function FindingQuote({
 }: FindingQuoteProps) {
   return (
     <div className="relative w-full">
-      <div className="rounded-2xl bg-accent-50 py-6 pr-5 pl-8 shadow-[0_4px_4px_rgba(0,0,0,0.25)] lg:py-5 lg:pr-8">
+      <div className="rounded-2xl bg-accent-50 py-6 pr-5 pl-8 shadow-elevation-2 lg:py-5 lg:pr-8">
         <div className="flex gap-6">
           <div aria-hidden className="w-1 shrink-0 self-stretch rounded-full bg-accent-800" />
           <blockquote>
@@ -41,15 +42,19 @@ function FindingQuote({
           </blockquote>
         </div>
       </div>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        src={decorationSrc}
-        alt=""
-        width={decorationWidth}
-        height={decorationHeight}
-        aria-hidden
+      <TiltChip
         className={decorationClassName}
-      />
+        maxRotateDeg={30}>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={decorationSrc}
+          alt=""
+          width={decorationWidth}
+          height={decorationHeight}
+          aria-hidden
+          className="size-full"
+        />
+      </TiltChip>
     </div>
   );
 }
@@ -96,7 +101,7 @@ function FindingBlock({
           />
           <h4 className="text-xl font-bold text-accent-1000 lg:text-gray-800">{title}</h4>
         </div>
-        <div className="flex flex-col gap-4 text-lg text-gray-700">{children}</div>
+        <div className="flex flex-col gap-4 body-copy">{children}</div>
       </div>
     </div>
   );
@@ -119,7 +124,7 @@ export function CatalinaGeruResearchProcess() {
           aria-hidden
           className="h-14 w-9 shrink-0 rotate-180 lg:h-[65px]"
         />
-        <h2 className="text-3xl font-bold text-gray-1000 lg:text-4xl">Research process</h2>
+        <h2 className="title-band-short">Research process</h2>
       </div>
 
       <div className={`flex flex-col gap-16 pt-8 lg:gap-12 lg:pt-12 ${containerClassName}`}>
@@ -179,7 +184,7 @@ export function CatalinaGeruResearchProcess() {
               decorationSrc="/images/catalina-geru/design-process/eyes.png"
               decorationWidth={64}
               decorationHeight={64}
-              decorationClassName="pointer-events-none absolute -top-8 right-6 size-16 max-w-none lg:top-auto lg:-bottom-8 lg:right-8">
+              decorationClassName="absolute -top-8 right-6 size-16 max-w-none lg:top-auto lg:-bottom-8 lg:right-8">
               <p>Customers rely heavily on trust signals when purchasing jewelry online. They mainly look for:</p>
               <BulletList>
                 <li>
@@ -214,7 +219,7 @@ export function CatalinaGeruResearchProcess() {
               decorationSrc="/images/catalina-geru/design-process/heart.png"
               decorationWidth={64}
               decorationHeight={64}
-              decorationClassName="pointer-events-none absolute -top-8 right-6 size-16 max-w-none lg:top-auto lg:-bottom-8 lg:right-8">
+              decorationClassName="absolute -top-8 right-6 size-16 max-w-none lg:top-auto lg:-bottom-8 lg:right-8">
               <BulletList>
                 <li>
                   Customers struggled to verify whether jewelry is{" "}

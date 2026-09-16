@@ -7,28 +7,28 @@ const problemImages = {
     src: "/images/catalina-geru/problem/problem-1.png",
     fullSrc: "/images/catalina-geru/problem/full/problem-1.png",
     alt: "Catalina Geru old website product grid showing inconsistent branding",
-    width: 749,
-    height: 654,
-    fullWidth: 1497,
-    fullHeight: 1308,
+    width: 737,
+    height: 642,
+    fullWidth: 1964,
+    fullHeight: 1712,
   },
   problem2: {
     src: "/images/catalina-geru/problem/problem-2.png",
     fullSrc: "/images/catalina-geru/problem/full/problem-2.png",
     alt: "Catalina Geru old website homepage with unclear user journey",
-    width: 749,
-    height: 654,
-    fullWidth: 1497,
-    fullHeight: 1308,
+    width: 737,
+    height: 642,
+    fullWidth: 1964,
+    fullHeight: 1712,
   },
   problem3: {
     src: "/images/catalina-geru/problem/problem-3.png",
     fullSrc: "/images/catalina-geru/problem/full/problem-3.png",
     alt: "Catalina Geru old website about page lacking trust markers",
-    width: 749,
-    height: 654,
-    fullWidth: 1497,
-    fullHeight: 1308,
+    width: 737,
+    height: 642,
+    fullWidth: 1964,
+    fullHeight: 1712,
   },
 } as const;
 
@@ -37,7 +37,7 @@ const containerClassName = "mx-auto w-full max-w-xl px-5 lg:max-w-6xl lg:px-10";
 const textColumnClassName = "flex flex-col gap-5 lg:min-w-0 lg:flex-[581]";
 
 const lightboxLinkClassName =
-  "mx-auto block w-full max-w-[350px] shrink-0 overflow-hidden rounded-lg transition-opacity hover:opacity-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-1000 lg:mx-0 lg:max-w-none lg:min-w-0 lg:flex-[491]";
+  "mx-auto block w-full max-w-[350px] shrink-0 rounded-lg shadow-elevation-2 transition-opacity hover:opacity-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-1000 lg:mx-0 lg:max-w-none lg:min-w-0 lg:flex-[491]";
 
 type ProblemImageProps = {
   image: (typeof problemImages)[keyof typeof problemImages];
@@ -57,7 +57,7 @@ function ProblemImage({ image }: ProblemImageProps) {
         width={image.width}
         height={image.height}
         sizes="(max-width: 1023px) 350px, 44vw"
-        className="h-auto w-full"
+        className="h-auto w-full rounded-lg"
       />
     </a>
   );
@@ -83,7 +83,7 @@ function ProblemBlock({ label, title, reverseOnDesktop = false, image, children 
           <p className="text-base font-medium text-accent-900">{label}</p>
           <h3 className="text-2xl font-bold text-gray-800">{title}</h3>
         </div>
-        <div className="flex flex-col gap-3 text-lg text-gray-700">{children}</div>
+        <div className="flex flex-col gap-3 body-copy">{children}</div>
       </div>
 
       <ProblemImage image={image} />
@@ -93,10 +93,10 @@ function ProblemBlock({ label, title, reverseOnDesktop = false, image, children 
 
 export function CatalinaGeruProblem() {
   return (
-    <section className="overflow-visible bg-white pb-16 lg:pb-20">
+    <section id="problem" className="overflow-visible bg-white pb-16 lg:pb-20">
       <div className="overflow-visible bg-accent-50 py-6 lg:py-10">
         <div className={cn("relative overflow-visible", containerClassName)}>
-          <h2 className="text-4xl font-bold text-gray-1000">Problem</h2>
+          <h2 className="title-band-full">Problem</h2>
           <Image
             src="/images/catalina-geru/problem/problem-arrow.png"
             alt=""
@@ -109,7 +109,7 @@ export function CatalinaGeruProblem() {
       </div>
 
       <div className={cn("flex flex-col gap-16 pt-8 lg:gap-16 lg:pt-12", containerClassName)}>
-        <div className="mx-auto flex max-w-xl flex-col gap-3 text-lg text-gray-700">
+        <div className="mx-auto flex max-w-xl flex-col gap-3 body-copy">
           <p>
             At jewelry fairs, the brand stood out immediately. Their booth felt like a Lord of the Rings-approved setup:
             rich in detail, intentional, and visually distinct from everything around it. The quality of the work and

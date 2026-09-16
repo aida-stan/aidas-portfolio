@@ -1,5 +1,7 @@
 import Image from "next/image";
+import { HeroPortraitSketch } from "@/components/sections/HeroPortraitSketch";
 import { Button } from "@/components/ui/Button";
+import { WiggleEmoji } from "@/components/ui/WiggleEmoji";
 import { ArrowDown } from "@/components/ui/icons/ArrowDown";
 import { ArrowRight } from "@/components/ui/icons/ArrowRight";
 import { TitleUnderline } from "@/components/ui/icons/TitleUnderline";
@@ -20,15 +22,19 @@ export function HomeHero() {
 
       <div className="mx-auto mt-8 w-full max-w-xl px-5 lg:mt-0 lg:max-w-6xl lg:px-10">
         <div className="flex flex-col items-start gap-8 lg:flex-row lg:items-center lg:gap-10">
-          <div className="relative hidden aspect-square w-full max-w-md shrink-0 overflow-hidden rounded-full lg:block lg:flex-2">
-            <Image
-              src="/images/aida-profile.jpg"
-              alt="Aida smiling outdoors"
-              fill
-              priority
-              sizes="453px"
-              className="object-cover"
-            />
+          <div className="relative hidden aspect-square w-full max-w-md shrink-0 overflow-visible lg:block lg:flex-2">
+            <div className="absolute inset-0 overflow-hidden rounded-full">
+              <Image
+                src="/images/aida-profile.jpg"
+                alt="Aida smiling outdoors"
+                fill
+                priority
+                sizes="453px"
+                draggable={false}
+                className="object-cover"
+              />
+            </div>
+            <HeroPortraitSketch />
           </div>
 
           <div className="flex w-full flex-1 flex-col gap-4 lg:max-w-xl lg:gap-9">
@@ -45,7 +51,7 @@ export function HomeHero() {
             <div className="flex flex-col gap-2 text-lg text-gray-800 lg:text-xl">
               <p>
                 Hey, I&apos;m Aida - a Product Designer with engineering roots{" "}
-                <span aria-hidden>🌱</span>
+                <WiggleEmoji>🌱</WiggleEmoji>
               </p>
               <p>
                 I combine research, logic, and visual craft to design digital

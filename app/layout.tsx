@@ -4,6 +4,8 @@ import localFont from "next/font/local";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import { Footer } from "@/components/sections/Footer";
 import { TopNav } from "@/components/sections/TopNav";
+import { BackToTop } from "@/components/ui/BackToTop";
+import "./fonts/segoe-print-fallback.css";
 import "./globals.css";
 
 const satoshi = localFont({
@@ -21,6 +23,8 @@ const satoshi = localFont({
   ],
   variable: "--font-satoshi",
   display: "swap",
+  fallback: ["Helvetica", "Arial", "sans-serif"],
+  adjustFontFallback: false,
 });
 
 const geistMono = Geist_Mono({
@@ -33,6 +37,8 @@ const swankyAndMooMoo = Swanky_and_Moo_Moo({
   subsets: ["latin"],
   variable: "--font-swanky",
   display: "swap",
+  fallback: ["Segoe Print Fallback", "cursive"],
+  adjustFontFallback: false,
 });
 
 export const metadata: Metadata = {
@@ -75,6 +81,7 @@ export default function RootLayout({
         <TopNav />
         <div className="flex flex-1 flex-col pt-(--header-height)">{children}</div>
         <Footer />
+        <BackToTop />
       </body>
     </html>
   );

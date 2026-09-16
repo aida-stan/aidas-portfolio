@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { AboutCollage } from "@/components/sections/AboutCollage";
 
 function Highlight({ children }: { children: React.ReactNode }) {
   return <span className="font-bold text-accent-600">{children}</span>;
@@ -34,14 +34,7 @@ export function About() {
               </p>
             </div>
 
-            <Image
-              src="/images/about/about-image.png"
-              alt="Illustrated stickers of hobbies and interests arranged in a circle"
-              width={680}
-              height={644}
-              className="h-auto w-full max-w-[340px] shrink-0"
-              sizes="(max-width: 1023px) 340px, 340px"
-            />
+            <AboutCollage />
           </div>
         </div>
       </div>

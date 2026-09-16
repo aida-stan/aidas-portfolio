@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { ImageLightboxGallery } from "@/components/ui/ImageLightboxGallery";
+import { TiltChip } from "@/components/ui/TiltChip";
 
 const containerClassName = "mx-auto w-full max-w-xl px-5 lg:max-w-6xl lg:px-10";
 
@@ -56,11 +57,11 @@ const designs = [
 
 export function HorisonMarketingFinalDesigns() {
   return (
-    <section className="overflow-visible bg-white pb-16 lg:pb-24">
+    <section id="final-designs" className="overflow-visible bg-white pb-16 lg:pb-24">
       <div className="bg-accent-50 py-5 lg:py-10">
         <div className={containerClassName}>
           <div className="flex items-center gap-1 lg:gap-2">
-            <h2 className="text-3xl font-bold text-gray-1000 lg:text-5xl">
+            <h2 className="title-band-full">
               Final designs
             </h2>
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -84,8 +85,12 @@ export function HorisonMarketingFinalDesigns() {
                 key={design.label}
                 className="relative flex flex-col items-center gap-4 lg:block"
               >
-                <figcaption className="whitespace-nowrap rounded-lg border border-accent-1000 bg-white px-5 py-1 font-cursive text-2xl text-gray-1000 lg:absolute lg:bottom-[calc(100%-20px)] lg:left-1/2 lg:z-10 lg:-translate-x-1/2 lg:px-3 lg:py-2 lg:shadow-[0_1px_3px_rgba(0,0,0,0.12),0_2px_8px_rgba(0,0,0,0.08)]">
-                  {design.label}
+                <figcaption className="lg:absolute lg:bottom-[calc(100%-20px)] lg:left-1/2 lg:z-10 lg:-translate-x-1/2">
+                  <TiltChip>
+                    <span className="inline-flex whitespace-nowrap rounded-lg border border-accent-1000 bg-white px-5 py-1 font-cursive text-2xl text-gray-1000 lg:px-3 lg:py-2 lg:shadow-elevation-3">
+                      {design.label}
+                    </span>
+                  </TiltChip>
                 </figcaption>
                 <a
                   href={design.image.fullSrc}

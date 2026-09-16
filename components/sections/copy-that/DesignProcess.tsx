@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import Image from "next/image";
 
 const containerClassName = "mx-auto w-full max-w-xl px-5 lg:max-w-6xl lg:px-10";
@@ -5,50 +6,139 @@ const containerClassName = "mx-auto w-full max-w-xl px-5 lg:max-w-6xl lg:px-10";
 const designProcessImage = {
   src: "/images/copy-that/design-process/design-process.png",
   alt: "Five-step design process from rapid audit through competitive research, content restructuring, visual system, and responsive design",
-  width: 1680,
-  height: 692,
+  width: 2240,
+  height: 922,
 } as const;
+
+function Highlight({ children }: { children: ReactNode }) {
+  return <span className="font-bold">{children}</span>;
+}
 
 const processSteps = [
   {
     number: "1.",
-    title: "Rapid Audit",
+    shortTitle: "Rapid Audit",
+    title: "Rapid Audit & Funnel Context",
     icon: "/images/copy-that/design-process/icon-search.svg",
     iconWidth: 24,
     iconHeight: 43,
-    description: "To write",
+    description: (
+      <>
+        <p>
+          I reviewed the existing pages and the wider funnel to understand{" "}
+          <Highlight>what users had seen before arriving here</Highlight> and
+          what they needed at this stage.
+        </p>
+        <p>
+          Because I already knew the audience and the brand well, I could skip
+          basic discovery and focus on the biggest gaps. One key insight: users
+          reached the higher-ticket page days after applying, so the page had to{" "}
+          <Highlight>reconfirm the offer and rebuild excitement</Highlight>{" "}
+          before purchase.
+        </p>
+      </>
+    ),
   },
   {
     number: "2.",
-    title: "Competitive Research",
+    shortTitle: "Competitive Research",
+    title: "Focused Competitive Research",
     icon: "/images/copy-that/design-process/icon-lightbulb.svg",
     iconWidth: 18,
     iconHeight: 45,
-    description: "To write",
+    description: (
+      <>
+        <p>
+          I spent around three hours reviewing landing pages from both direct
+          competitors and other industries, looking at{" "}
+          <Highlight>
+            structure, social proof, CTA placement, visual storytelling, and
+            asset ideas
+          </Highlight>
+          .
+        </p>
+        <p>
+          The goal was not exhaustive research. I stopped once patterns became
+          repetitive and moved into design while the research was still useful.
+        </p>
+      </>
+    ),
   },
   {
     number: "3.",
+    shortTitle: "Content Restructuring",
     title: "Content Restructuring",
     icon: "/images/copy-that/design-process/icon-puzzle.svg",
     iconWidth: 26,
     iconHeight: 46,
-    description: "To write",
+    description: (
+      <>
+        <p>
+          The brief gave me freedom to{" "}
+          <Highlight>restructure, cut, emphasize, and add content</Highlight>,
+          so I treated the existing copy as a starting point rather than a fixed
+          structure.
+        </p>
+        <p>
+          I introduced a VSL above the fold, moved social proof earlier, added a
+          satisfaction guarantee, and broke dense “what’s included” content into{" "}
+          <Highlight>
+            smaller, more scannable sections supported by visuals
+          </Highlight>
+          .
+        </p>
+      </>
+    ),
   },
   {
     number: "4.",
-    title: "Visual System & Assets",
+    shortTitle: "Visual System & Assets",
+    title: "Visual System & Asset Creation",
     icon: "/images/copy-that/design-process/icon-test-tube.svg",
     iconWidth: 26,
     iconHeight: 43,
-    description: "To write",
+    description: (
+      <>
+        <p>
+          With only brand colors provided, I created a lightweight system for{" "}
+          <Highlight>
+            typography, spacing, buttons, cards, imagery, backgrounds, and
+            reusable content patterns
+          </Highlight>
+          .
+        </p>
+        <p>
+          I also created the visual assets needed to make the offer feel more
+          tangible, including product mockups, lesson previews, illustrations,
+          device mockups, and thumbnails.
+        </p>
+      </>
+    ),
   },
   {
     number: "5.",
-    title: "Responsive Design",
+    shortTitle: "Responsive Design",
+    title: "Responsive Design & Handoff",
     icon: "/images/copy-that/design-process/icon-sparkles.svg",
     iconWidth: 26,
     iconHeight: 43,
-    description: "To write",
+    description: (
+      <>
+        <p>
+          I designed desktop first, then adapted for mobile while keeping
+          Kajabi’s{" "}
+          <Highlight>speed and customization constraints</Highlight> in mind.
+          Layouts stayed intentionally simple and image-heavy sections were
+          optimized for performance.
+        </p>
+        <p>
+          Given the 16-hour limit, I deliberately skipped separate wireframes,
+          extensive documentation, formal testing, and a full design system.
+          After one round of feedback and clarification, the designs were ready
+          for implementation.
+        </p>
+      </>
+    ),
   },
 ] as const;
 
@@ -62,7 +152,7 @@ function MobileDesignProcessTimeline() {
 
       <ol className="flex list-none flex-col gap-12">
         {processSteps.map((step) => (
-          <li key={step.title} className="relative">
+          <li key={step.shortTitle} className="relative">
             <span
               aria-hidden
               className="absolute top-2 -left-11.25 size-4.75 rounded-full bg-accent-700"
@@ -77,7 +167,9 @@ function MobileDesignProcessTimeline() {
                 aria-hidden
                 className="h-11 w-auto shrink-0"
               />
-              <h3 className="font-cursive text-4xl text-gray-800">{step.title}</h3>
+              <h3 className="font-cursive text-4xl text-gray-800">
+                {step.shortTitle}
+              </h3>
             </div>
           </li>
         ))}
@@ -98,11 +190,11 @@ function ProcessStepDetail({
     <li className="relative flex min-h-28 list-none items-start gap-6 lg:min-h-0">
       <p
         aria-hidden
-        className="pointer-events-none absolute right-0 bottom-0 text-8xl leading-none font-bold text-gray-200 lg:static lg:text-5xl"
+        className="pointer-events-none absolute right-0 bottom-0 text-[128px] leading-none font-bold text-gray-200 lg:static lg:text-5xl"
       >
         {number}
       </p>
-      <div className="flex min-w-0 flex-1 flex-col gap-1">
+      <div className="relative flex min-w-0 flex-1 flex-col gap-1">
         <div className="flex items-start gap-2 lg:gap-3">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
@@ -117,7 +209,9 @@ function ProcessStepDetail({
             {title}
           </h3>
         </div>
-        <p className="text-lg text-gray-700 lg:text-xl">{description}</p>
+        <div className="flex flex-col gap-4.5 body-copy">
+          {description}
+        </div>
       </div>
     </li>
   );
@@ -125,7 +219,7 @@ function ProcessStepDetail({
 
 export function CopyThatDesignProcess() {
   return (
-    <section className="overflow-visible bg-white pb-16 lg:pb-20">
+    <section id="process" className="overflow-visible bg-white pb-16 lg:pb-20">
       <div className="overflow-visible bg-accent-50 py-6 lg:py-10">
         <div className={containerClassName}>
           <div className="flex flex-col gap-2">
@@ -133,7 +227,7 @@ export function CopyThatDesignProcess() {
               A lean process built for speed
             </p>
             <div className="relative flex flex-col overflow-visible lg:flex-row lg:items-center lg:gap-2">
-              <h2 className="text-5xl font-bold text-gray-1000">
+              <h2 className="title-band-full">
                 <span className="lg:hidden">
                   The design
                   <br />
@@ -155,7 +249,9 @@ export function CopyThatDesignProcess() {
         </div>
       </div>
 
-      <div className={`flex flex-col gap-14 pt-8 lg:gap-16 lg:pt-12 ${containerClassName}`}>
+      <div
+        className={`flex flex-col gap-14 pt-8 lg:gap-16 lg:pt-12 ${containerClassName}`}
+      >
         <MobileDesignProcessTimeline />
 
         <Image

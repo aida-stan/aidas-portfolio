@@ -26,7 +26,7 @@ const takeaways = [
 
 export function CopyThatLearningsChallenges() {
   return (
-    <section className="bg-white pb-16 lg:pb-20">
+    <section id="learnings" className="bg-white pb-16 lg:pb-20">
       <div className={containerClassName}>
         <div className="flex flex-col gap-5 lg:mx-auto lg:max-w-[600px] lg:gap-8">
           <div className="flex flex-col lg:gap-2">
@@ -41,7 +41,7 @@ export function CopyThatLearningsChallenges() {
               <li key={takeaway.title}>
                 <div className="flex flex-col gap-3">
                   <h3 className="text-2xl font-bold">{takeaway.title}</h3>
-                  <div className="flex flex-col gap-2 text-lg font-normal text-gray-800 lg:gap-4 lg:text-xl lg:text-gray-700">
+                  <div className="flex flex-col gap-2 body-copy font-normal lg:gap-4">
                     {takeaway.body.map((paragraph) => (
                       <p key={paragraph}>{paragraph}</p>
                     ))}

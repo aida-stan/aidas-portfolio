@@ -65,7 +65,7 @@ const testimonials = [
 
 export function Testimonials() {
   return (
-    <section className="section-noise relative bg-gray-1000 py-12 lg:py-30">
+    <section className="section-noise relative bg-gray-1000 py-12 lg:py-25">
       <div className="relative z-10 mx-auto w-full max-w-xl px-5 lg:max-w-3xl lg:px-10">
         <div className="flex flex-col gap-6 lg:gap-12">
           <h2 className="text-center text-4xl font-bold text-gray-50">Testimonials</h2>

@@ -25,7 +25,7 @@ const takeaways = [
 
 export function HorisonMarketingLearningsChallenges() {
   return (
-    <section className="bg-white pb-16 lg:pb-20">
+    <section id="learnings" className="bg-white pb-16 lg:pb-20">
       <div className={containerClassName}>
         <div className="flex flex-col gap-5 lg:mx-auto lg:max-w-[600px] lg:gap-8">
           <div className="flex flex-col lg:gap-2">
@@ -40,7 +40,7 @@ export function HorisonMarketingLearningsChallenges() {
               <li key={takeaway.title}>
                 <div className="flex flex-col gap-3">
                   <h3 className="text-2xl font-bold">{takeaway.title}</h3>
-                  <p className="text-lg font-normal text-gray-800 lg:text-xl lg:text-gray-700">
+                  <p className="body-copy font-normal">
                     {takeaway.body}
                   </p>
                 </div>

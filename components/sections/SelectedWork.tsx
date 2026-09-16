@@ -240,7 +240,7 @@ const logoTileBorder = "border border-gray-250";
 
 export function SelectedWork() {
   return (
-    <section className="bg-gray-50 py-12 lg:bg-linear-to-b lg:from-white lg:to-gray-50 lg:pt-5 lg:pb-15">
+    <section className="bg-gray-50 py-12 lg:bg-linear-to-b lg:from-white lg:to-gray-50">
       <div className="mx-auto w-full max-w-xl px-5 lg:max-w-6xl lg:px-10">
         <div className="flex flex-col gap-5 lg:gap-8">
           <div className="flex flex-col gap-3 text-center">

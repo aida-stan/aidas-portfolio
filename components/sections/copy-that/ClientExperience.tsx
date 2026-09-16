@@ -8,7 +8,7 @@ function Highlight({ children }: { children: React.ReactNode }) {
 
 export function CopyThatClientExperience() {
   return (
-    <section className="bg-accent-50 py-8 lg:py-12">
+    <section id="client-experience" className="bg-accent-50 py-8 lg:py-12">
       <div className={containerClassName}>
         <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between lg:gap-10">
           <div className="flex shrink-0 flex-col gap-2 lg:max-w-sm">
@@ -23,7 +23,7 @@ export function CopyThatClientExperience() {
             />
 
             <div className="flex min-w-0 flex-1 flex-col gap-5">
-              <p className="text-lg text-gray-800 lg:text-xl">
+              <p className="body-copy">
                 &ldquo;Thank you again for all the hard work on this - it really shows. We&apos;re
                 especially impressed with the assets you created. You clearly put a lot of thought
                 into both the <Highlight>design and usability</Highlight> side of things, and

@@ -1,5 +1,6 @@
 import { Check } from "@/components/ui/icons/Check";
 import { Minus } from "@/components/ui/icons/Minus";
+import { TiltChip } from "@/components/ui/TiltChip";
 
 const containerClassName = "mx-auto w-full max-w-xl px-5 lg:max-w-6xl lg:px-10";
 
@@ -44,21 +45,23 @@ function PriorityCard({
 
   return (
     <article className="relative flex w-full max-w-sm flex-col items-center gap-6 rounded-2xl border border-accent-700 bg-white px-8 py-12 lg:p-12">
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        src={stamp.src}
-        alt=""
-        width={stamp.width}
-        height={stamp.height}
-        aria-hidden
-        className={stampClassName}
-      />
+      <TiltChip className={stampClassName} maxRotateDeg={30}>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={stamp.src}
+          alt=""
+          width={stamp.width}
+          height={stamp.height}
+          aria-hidden
+          className="size-full"
+        />
+      </TiltChip>
       <h3 className="text-2xl font-bold text-gray-800">{title}</h3>
       <ul className="flex flex-col gap-4">
         {items.map((item) => (
           <li key={item} className="flex items-center gap-2">
             <ItemIcon className={itemIconClassName} />
-            <span className="text-lg text-gray-700 lg:text-xl">{item}</span>
+            <span className="body-copy">{item}</span>
           </li>
         ))}
       </ul>
@@ -79,7 +82,7 @@ export function CopyThatWhatIPrioritized() {
           aria-hidden
           className="h-14 w-9 shrink-0 rotate-180 lg:h-16.25"
         />
-        <h2 className="text-3xl font-bold text-gray-1000 lg:text-4xl">
+        <h2 className="title-band-short">
           What I prioritized
         </h2>
       </div>
@@ -87,7 +90,7 @@ export function CopyThatWhatIPrioritized() {
       <div
         className={`flex flex-col gap-8 pt-8 lg:gap-12 lg:pt-12 ${containerClassName}`}
       >
-        <p className="mx-auto max-w-xl text-lg text-gray-700 lg:text-xl">
+        <p className="mx-auto max-w-xl body-copy">
           With only 16 hours available, I had to be selective. I focused on the
           decisions most likely to improve{" "}
           <span className="font-bold">comprehension and conversion</span>, rather
@@ -104,7 +107,7 @@ export function CopyThatWhatIPrioritized() {
               width: 59,
               height: 59,
             }}
-            stampClassName="pointer-events-none absolute -top-6 left-1/2 h-14 w-14 max-w-none -translate-x-1/2 lg:left-8 lg:translate-x-0"
+            stampClassName="absolute -top-6 left-1/2 h-14 w-14 max-w-none -translate-x-1/2 lg:left-8 lg:translate-x-0"
           />
           <PriorityCard
             title="Deprioritized"
@@ -115,7 +118,7 @@ export function CopyThatWhatIPrioritized() {
               width: 71,
               height: 71,
             }}
-            stampClassName="pointer-events-none absolute -top-7 left-1/2 size-17.5 max-w-none -translate-x-1/2 lg:left-auto lg:right-3.5 lg:translate-x-0"
+            stampClassName="absolute -top-7 left-1/2 size-17.5 max-w-none -translate-x-1/2 lg:left-auto lg:right-3.5 lg:translate-x-0"
           />
         </div>
       </div>

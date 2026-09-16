@@ -15,6 +15,21 @@ import { CopyThatOtherCaseStudies } from "@/components/sections/copy-that/OtherC
 import { CopyThatProblem } from "@/components/sections/copy-that/Problem";
 import { CopyThatProjectEntranceAnimation } from "@/components/sections/copy-that/ProjectEntranceAnimation";
 import { SectionSeparator } from "@/components/ui/SectionSeparator";
+import {
+  CaseStudyStickyNav,
+  type CaseStudyStickyNavItem,
+} from "@/components/ui/CaseStudyStickyNav";
+
+const stickyNavItems: CaseStudyStickyNavItem[] = [
+  { label: "Introduction", href: "#introduction" },
+  { label: "Problem", href: "#problem" },
+  { label: "Goals", href: "#goals" },
+  { label: "Process", href: "#process" },
+  { label: "Final designs", href: "#final-designs" },
+  { label: "Next steps", href: "#next-steps" },
+  { label: "Learnings", href: "#learnings" },
+  { label: "Testimonial", href: "#client-experience" },
+];
 
 export const metadata: Metadata = {
   title: "Copy That! Checkout Redesign — Case Study",
@@ -25,6 +40,7 @@ export const metadata: Metadata = {
 export default function CopyThatCaseStudyPage() {
   return (
     <main>
+      <CaseStudyStickyNav items={stickyNavItems} />
       <CopyThatCover />
       <CopyThatHero />
       <CopyThatIntroduction />

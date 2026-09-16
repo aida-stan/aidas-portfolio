@@ -9,7 +9,7 @@ const requirements = [
 
 export function HorisonMarketingNextSteps() {
   return (
-    <section className="bg-white pb-16 lg:pb-20">
+    <section id="next-steps" className="bg-white pb-16 lg:pb-20">
       <div className={containerClassName}>
         <div className="flex flex-col gap-6 lg:mx-auto lg:max-w-[600px] lg:gap-8">
           <div className="flex flex-col lg:gap-2">
@@ -22,7 +22,7 @@ export function HorisonMarketingNextSteps() {
               From internal platform to commercial product
             </h3>
 
-            <div className="flex flex-col gap-4 text-lg text-gray-700 lg:text-xl lg:text-gray-800">
+            <div className="flex flex-col gap-4 body-copy">
               <p>
                 The founders saw an opportunity to evolve the application
                 beyond Horison&apos;s internal operations and turn it into a

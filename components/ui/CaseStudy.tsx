@@ -7,6 +7,7 @@ import { LockKeyhole } from "@/components/ui/icons/LockKeyhole";
 import { MoveDownRight } from "@/components/ui/icons/MoveDownRight";
 import { MoveUpRight } from "@/components/ui/icons/MoveUpRight";
 import { Tag } from "@/components/ui/Tag";
+import { TiltChip } from "@/components/ui/TiltChip";
 
 function StudyLink({
   href,
@@ -80,14 +81,20 @@ export function CaseStudy({
   const studyHref = comingSoon ? undefined : href;
 
   return (
-    <article
-      className={`flex flex-col overflow-hidden rounded-lg shadow-md lg:flex-row lg:items-center lg:gap-5 lg:overflow-visible lg:rounded-none lg:shadow-none ${
-        imageOnRight ? "lg:flex-row-reverse" : ""
-      }`}>
+    <article className="rounded-lg shadow-case-study-card lg:rounded-none lg:shadow-none">
+      <div
+        className={cn(
+          "flex flex-col overflow-hidden rounded-lg lg:flex-row lg:items-center lg:gap-5 lg:overflow-visible lg:rounded-none",
+          imageOnRight && "lg:flex-row-reverse",
+        )}
+      >
       <StudyLink
         href={studyHref}
         fallback="div"
-        className="relative block h-62 w-full shrink-0 lg:flex-1 lg:h-75"
+        className={cn(
+          "relative block h-62 w-full shrink-0 overflow-hidden lg:z-0 lg:flex-1 lg:h-75 lg:overflow-visible",
+          studyHref && "group lg:hover:z-10 lg:focus-visible:z-10",
+        )}
       >
         <Image
           src={image.mobileSrc}
@@ -104,7 +111,11 @@ export function CaseStudy({
           alt={image.alt}
           fill
           sizes="(max-width: 1023px) 100vw, 50vw"
-          className="hidden object-contain lg:block"
+          className={cn(
+            "hidden object-contain lg:block",
+            studyHref &&
+              "transition-transform duration-300 lg:group-hover:scale-110 lg:group-focus-visible:scale-110 motion-reduce:transition-none motion-reduce:lg:group-hover:scale-100 motion-reduce:lg:group-focus-visible:scale-100",
+          )}
         />
       </StudyLink>
 
@@ -123,9 +134,11 @@ export function CaseStudy({
               <StudyLink href={studyHref}>{title}</StudyLink>
             </h3>
 
-            <div className="flex flex-wrap gap-1.5">
+            <div className="flex flex-wrap items-center gap-1.5">
               {tags.map((tag) => (
-                <Tag key={tag}>{tag}</Tag>
+                <TiltChip key={tag}>
+                  <Tag className="inline-flex">{tag}</Tag>
+                </TiltChip>
               ))}
             </div>
 
@@ -181,6 +194,7 @@ export function CaseStudy({
             View case study
           </Button>
         )}
+      </div>
       </div>
     </article>
   );

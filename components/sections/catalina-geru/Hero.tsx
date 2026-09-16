@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { Building2 } from "@/components/ui/icons/Building2";
 import { Tag } from "@/components/ui/Tag";
+import { TiltChip } from "@/components/ui/TiltChip";
 
 const tags = [
   "UX/UI Design",
@@ -75,7 +76,7 @@ export function CatalinaGeruHero() {
       <div className="mx-auto w-full max-w-xl px-5 lg:max-w-6xl lg:px-10">
         <div className="flex flex-col gap-8 lg:gap-9">
           <Image
-            src="/images/catalina-geru/hero/logo.png"
+            src="/images/catalina-geru/project-entrance-animation/logo.png"
             alt="Catalina Geru"
             width={345}
             height={96}
@@ -85,9 +86,11 @@ export function CatalinaGeruHero() {
           <div className="flex flex-col gap-8 lg:flex-row lg:items-start lg:gap-16">
             <div className="flex flex-1 flex-col gap-8 lg:gap-10">
               <div className="flex flex-col gap-3">
-                <div className="flex flex-wrap gap-2">
+                <div className="flex flex-wrap items-center gap-2">
                   {tags.map((tag) => (
-                    <Tag key={tag}>{tag}</Tag>
+                    <TiltChip key={tag}>
+                      <Tag className="inline-flex">{tag}</Tag>
+                    </TiltChip>
                   ))}
                 </div>
 
@@ -95,14 +98,14 @@ export function CatalinaGeruHero() {
                   End-to-end website redesign
                 </h1>
 
-                <p className="text-xl font-medium text-gray-600 lg:text-2xl">
+                <p className="text-xl font-medium text-gray-700 lg:text-2xl">
                   Improving the user experience and conversion rate on a custom jewelry website
                 </p>
               </div>
 
               <div className="flex flex-col gap-3">
                 <h2 className="text-xl font-medium text-accent-900">Project overview</h2>
-                <div className="flex flex-col gap-3 text-lg text-gray-700">
+                <div className="flex flex-col gap-3 body-copy">
                   {overviewParagraphs.map((paragraph) => (
                     <p key={paragraph}>{paragraph}</p>
                   ))}

@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { TitleUnderline } from "@/components/ui/icons/TitleUnderline";
+import { TiltChip } from "@/components/ui/TiltChip";
 
 const principles = [
   {
@@ -52,14 +53,16 @@ export function DesignPhilosophy() {
           <ul className="mx-auto flex w-full max-w-xl flex-col gap-10 lg:gap-14">
             {principles.map((principle) => (
               <li key={principle.title} className="flex items-start gap-2.5 lg:gap-3">
-                <Image
-                  src={principle.icon}
-                  alt=""
-                  width={110}
-                  height={110}
-                  aria-hidden
-                  className="size-10 shrink-0 lg:size-14"
-                />
+                <TiltChip className="shrink-0" maxRotateDeg={30}>
+                  <Image
+                    src={principle.icon}
+                    alt=""
+                    width={110}
+                    height={110}
+                    aria-hidden
+                    className="size-10 lg:size-14"
+                  />
+                </TiltChip>
                 <div className="flex min-w-0 flex-1 flex-col gap-3">
                   <h3 className="text-3xl font-bold text-gray-1000">{principle.title}</h3>
                   <div className="flex flex-col gap-3 text-lg text-gray-700">

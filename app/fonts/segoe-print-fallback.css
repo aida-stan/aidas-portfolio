@@ -1,0 +1,6 @@
+/* 70% maps Swanky 40px → Segoe Print 28px (24px → ~17px). */
+@font-face {
+  font-family: "Segoe Print Fallback";
+  src: local("Segoe Print");
+  size-adjust: 70%;
+}

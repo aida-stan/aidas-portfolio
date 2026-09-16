@@ -9,7 +9,7 @@ export function DailyTools() {
         </h2>
       </div>
 
-      <div className="relative z-10 mt-8">
+      <div className="relative z-10">
         <ToolsLogoCarousel />
       </div>
     </section>

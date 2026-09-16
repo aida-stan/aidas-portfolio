@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { Tag } from "@/components/ui/Tag";
+import { TiltChip } from "@/components/ui/TiltChip";
 
 const tags = [
   "Product Design",
@@ -80,9 +81,11 @@ export function HorisonMarketingHero() {
           <div className="flex flex-col gap-8 lg:flex-row lg:items-start lg:gap-16">
             <div className="flex flex-1 flex-col gap-8 lg:gap-10">
               <div className="flex flex-col gap-3">
-                <div className="flex flex-wrap gap-2">
+                <div className="flex flex-wrap items-center gap-2">
                   {tags.map((tag) => (
-                    <Tag key={tag}>{tag}</Tag>
+                    <TiltChip key={tag}>
+                      <Tag className="inline-flex">{tag}</Tag>
+                    </TiltChip>
                   ))}
                 </div>
 
@@ -91,7 +94,7 @@ export function HorisonMarketingHero() {
                   Platform
                 </h1>
 
-                <p className="text-2xl font-medium text-gray-700 lg:text-gray-800">
+                <p className="text-xl font-medium text-gray-700 lg:text-2xl">
                   Replacing fragmented Google Sheets with a scalable platform
                   for AI-assisted fulfillment, QA, and client collaboration
                 </p>
@@ -101,7 +104,7 @@ export function HorisonMarketingHero() {
                 <h2 className="text-xl font-medium text-accent-900">
                   Project overview
                 </h2>
-                <div className="flex flex-col gap-3 text-lg text-gray-800 lg:text-xl lg:text-gray-700">
+                <div className="flex flex-col gap-3 body-copy">
                   {overviewParagraphs.map((paragraph) => (
                     <p key={paragraph}>{paragraph}</p>
                   ))}

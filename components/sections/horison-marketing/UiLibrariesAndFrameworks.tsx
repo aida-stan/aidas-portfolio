@@ -44,7 +44,7 @@ function LibraryCard({
       />
       <div className="flex w-full min-w-0 flex-1 flex-col gap-3">
         <h3 className="text-xl font-bold text-gray-800">{name}</h3>
-        <p className="text-xl text-gray-700">{description}</p>
+        <p className="body-copy">{description}</p>
       </div>
     </article>
   );
@@ -72,7 +72,7 @@ export function HorisonMarketingUiLibrariesAndFrameworks() {
           aria-hidden
           className="hidden h-16.25 w-9 shrink-0 lg:block"
         />
-        <h2 className="text-3xl font-bold text-gray-1000 lg:text-4xl">
+        <h2 className="title-band-short">
           UI libraries & frameworks
         </h2>
       </div>

@@ -89,7 +89,7 @@ const caseStudies: Omit<CaseStudyProps, "imageOnRight">[] = [
 
 export function CaseStudies() {
   return (
-    <section id="work" className="bg-white py-12 lg:py-25">
+    <section id="work" className="bg-white py-12 lg:pt-25 lg:pb-12">
       <div className="mx-auto w-full max-w-xl px-5 lg:max-w-6xl lg:px-10">
         <div className="flex flex-col gap-6 lg:gap-12">
           <h2 className="text-center text-4xl font-bold text-gray-1000">

@@ -165,7 +165,7 @@ function ProcessStepDetail({
             {title}
           </h3>
         </div>
-        <ul className="list-disc space-y-2 pl-7.5 text-lg text-gray-700 lg:text-xl">
+        <ul className="list-disc space-y-2 pl-7.5 body-copy">
           {bullets.map((bullet) => (
             <li key={bullet}>{bullet}</li>
           ))}
@@ -177,13 +177,13 @@ function ProcessStepDetail({
 
 export function HorisonMarketingDesignProcess() {
   return (
-    <section className="overflow-visible bg-white pb-16 lg:pb-20">
+    <section id="process" className="overflow-visible bg-white pb-16 lg:pb-20">
       <div className="overflow-visible bg-accent-50 py-6 lg:py-10">
         <div className={containerClassName}>
           <div className="flex flex-col gap-2">
             <p className="text-xl font-medium text-accent-900">Overview</p>
             <div className="relative flex flex-col overflow-visible lg:flex-row lg:items-center lg:gap-2">
-              <h2 className="text-5xl font-bold text-gray-1000">
+              <h2 className="title-band-full">
                 <span className="lg:hidden">
                   The design
                   <br />

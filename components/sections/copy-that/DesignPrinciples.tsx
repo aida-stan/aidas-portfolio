@@ -78,7 +78,7 @@ function PrincipleCard({ title, icon, body }: Principle) {
           {title}
         </h3>
       </div>
-      <div className="flex flex-col gap-2 text-lg text-gray-700 lg:text-xl">
+      <div className="flex flex-col gap-2 body-copy">
         {typeof body === "string" ? <p>{body}</p> : body}
       </div>
     </article>
@@ -98,7 +98,7 @@ export function CopyThatDesignPrinciples() {
           aria-hidden
           className="h-14 w-9 shrink-0 rotate-180 lg:h-16.25"
         />
-        <h2 className="text-3xl font-bold text-gray-1000 lg:text-4xl">
+        <h2 className="title-band-short">
           Design principles I used
         </h2>
       </div>

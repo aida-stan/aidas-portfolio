@@ -88,13 +88,13 @@ function MobileDesignProcessTimeline() {
 
 export function CatalinaGeruDesignProcess() {
   return (
-    <section className="overflow-visible bg-white pb-16 lg:pb-20">
+    <section id="process" className="overflow-visible bg-white pb-16 lg:pb-20">
       <div className="overflow-visible bg-accent-50 py-6 lg:py-10">
         <div className={containerClassName}>
           <div className="flex flex-col gap-1 lg:gap-2">
             <p className="text-xl font-medium text-accent-900">Overview</p>
             <div className="relative flex flex-col overflow-visible lg:flex-row lg:items-center lg:gap-2">
-              <h2 className="text-4xl font-bold text-gray-1000">
+              <h2 className="title-band-full">
                 <span className="lg:hidden">
                   The design
                   <br />

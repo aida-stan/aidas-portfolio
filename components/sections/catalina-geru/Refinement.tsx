@@ -128,13 +128,13 @@ export function CatalinaGeruRefinement() {
           aria-hidden
           className="h-14 w-9 shrink-0 rotate-180 lg:h-[65px]"
         />
-        <h2 className="text-3xl font-bold text-gray-1000 lg:text-4xl">Refinement</h2>
+        <h2 className="title-band-short">Refinement</h2>
       </div>
 
       <div className={`pt-8 lg:pt-12 ${containerClassName}`}>
         <div className="flex max-w-[600px] flex-col gap-4 lg:gap-3">
           <h3 className="text-2xl font-bold text-gray-1000 lg:text-[28px]">Polished High-Fidelity Designs</h3>
-          <div className="flex flex-col gap-4 text-lg text-gray-800 lg:text-gray-600">
+          <div className="flex flex-col gap-4 body-copy">
             <p>
               When shifting from wireframes to high-fidelity screens, I made use of the design system I’d already
               created, while also adopting an <span className="font-bold">iterative approach</span> based on feedback.

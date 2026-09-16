@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { ImageLightboxGallery } from "@/components/ui/ImageLightboxGallery";
 import { SectionSeparator } from "@/components/ui/SectionSeparator";
+import { TiltChip } from "@/components/ui/TiltChip";
 
 const containerClassName = "mx-auto w-full max-w-xl px-5 lg:max-w-6xl lg:px-10";
 
@@ -59,8 +60,8 @@ const personas = [
     image: {
       src: "/images/catalina-geru/strategy/persona-1.png",
       alt: "Portrait of Maria, the self-expressive buyer persona",
-      width: 656,
-      height: 656,
+      width: 640,
+      height: 640,
     },
     paragraphs: [
       "She’s not just buying jewelry - she’s choosing something that reflects who she is. She’s drawn to pieces that feel unique, bold, and emotionally resonant.",
@@ -75,8 +76,8 @@ const personas = [
     image: {
       src: "/images/catalina-geru/strategy/persona-2.png",
       alt: "Portrait of Sofia, the intent-driven wedding rings buyer persona",
-      width: 656,
-      height: 656,
+      width: 640,
+      height: 640,
     },
     paragraphs: [
       "This is not a casual purchase, it’s symbolic. She is looking for something meaningful, lasting & deeply personal.",
@@ -91,7 +92,7 @@ function FocusCard({ title, description }: { title: string; description: string 
   return (
     <article className="flex flex-col gap-4 rounded-2xl border border-accent-700 px-5 py-6 text-left lg:items-center lg:justify-center lg:p-8 lg:text-center">
       <h4 className="text-xl font-bold text-gray-800">{title}</h4>
-      <p className="text-lg text-gray-700">{description}</p>
+      <p className="body-copy">{description}</p>
     </article>
   );
 }
@@ -119,7 +120,7 @@ function ApproachItem({ title, detail }: { title: string; detail: string }) {
           aria-hidden
           className="hidden h-[9px] w-[27px] shrink-0 lg:block"
         />
-        <p className="text-lg text-gray-700">{detail}</p>
+        <p className="body-copy">{detail}</p>
       </div>
     </div>
   );
@@ -136,7 +137,7 @@ function PersonaBlock({ persona, showDivider }: { persona: (typeof personas)[num
           width={persona.image.width}
           height={persona.image.height}
           sizes="(max-width: 1023px) 90vw, 320px"
-          className="aspect-square w-full max-w-xs rounded-full object-cover lg:size-80 lg:max-w-none"
+          className="aspect-square w-full max-w-xs overflow-hidden rounded-full object-cover shadow-none lg:size-80 lg:max-w-none"
         />
         <div className="flex w-full flex-col gap-5 lg:max-w-[600px] lg:gap-6">
           <div className="flex flex-col gap-2 lg:flex-row lg:items-center lg:gap-4">
@@ -149,14 +150,14 @@ function PersonaBlock({ persona, showDivider }: { persona: (typeof personas)[num
             </div>
             <p className="text-2xl font-bold text-accent-1000 lg:font-medium">{persona.archetype}</p>
           </div>
-          <div className="flex flex-col gap-2 text-lg text-gray-700">
+          <div className="flex flex-col gap-2 body-copy">
             {persona.paragraphs.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
             ))}
           </div>
-          <div className="flex flex-col gap-1 text-lg">
-            <p className="font-bold text-gray-800">Desire</p>
-            <p className="text-gray-700">{persona.desire}</p>
+          <div className="flex flex-col gap-1">
+            <p className="text-lg font-bold text-gray-800">Desire</p>
+            <p className="body-copy">{persona.desire}</p>
           </div>
         </div>
       </div>
@@ -177,13 +178,13 @@ export function CatalinaGeruStrategy() {
           aria-hidden
           className="h-14 w-9 shrink-0 rotate-180 lg:h-[65px]"
         />
-        <h2 className="text-3xl font-bold text-gray-1000 lg:text-4xl">Strategy</h2>
+        <h2 className="title-band-short">Strategy</h2>
       </div>
 
       <div className={`flex flex-col gap-14 pt-8 lg:gap-24 lg:pt-8 ${containerClassName}`}>
         <div className="flex flex-col items-center gap-14 lg:gap-12">
           <div className="flex w-full flex-col gap-14 lg:max-w-[600px] lg:gap-12">
-            <div className="flex flex-col gap-[18px] text-lg text-gray-900">
+            <div className="flex flex-col gap-[18px] body-copy">
               <p>
                 At this stage I brainstormed everything that needed to happen for this project to achieve its goals.
               </p>
@@ -224,16 +225,18 @@ export function CatalinaGeruStrategy() {
             <div className="flex w-full flex-col gap-6 lg:max-w-[600px]">
               <div className="flex items-center gap-2">
                 <h3 className="text-3xl font-bold text-gray-1000">Personas</h3>
-                <Image
-                  src="/images/catalina-geru/design-process/personas.png"
-                  alt=""
-                  width={64}
-                  height={64}
-                  aria-hidden
-                  className="size-16 shrink-0"
-                />
+                <TiltChip className="shrink-0" maxRotateDeg={30}>
+                  <Image
+                    src="/images/catalina-geru/design-process/personas.png"
+                    alt=""
+                    width={64}
+                    height={64}
+                    aria-hidden
+                    className="size-16"
+                  />
+                </TiltChip>
               </div>
-              <div className="flex flex-col gap-4 text-lg text-gray-800 lg:text-gray-700">
+              <div className="flex flex-col gap-4 body-copy">
                 <p>
                   Before I started designing, I dived into the research and the existing behavioral &amp; purchase data
                   of our users.
@@ -271,16 +274,18 @@ export function CatalinaGeruStrategy() {
             <div className="flex w-full flex-col gap-3 lg:max-w-[600px]">
               <div className="flex items-center gap-2">
                 <h3 className="text-3xl font-bold text-gray-1000">User flows</h3>
-                <Image
-                  src="/images/catalina-geru/design-process/road.png"
-                  alt=""
-                  width={64}
-                  height={64}
-                  aria-hidden
-                  className="size-16 shrink-0"
-                />
+                <TiltChip className="shrink-0" maxRotateDeg={30}>
+                  <Image
+                    src="/images/catalina-geru/design-process/road.png"
+                    alt=""
+                    width={64}
+                    height={64}
+                    aria-hidden
+                    className="size-16"
+                  />
+                </TiltChip>
               </div>
-              <p className="text-lg text-gray-700">
+              <p className="body-copy">
                 I created the user flows by mapping each persona to their user journey on the website, with their
                 respective success metrics.
               </p>

@@ -5,6 +5,7 @@ import { CatalinaGeruHeroShowcase } from "@/components/sections/catalina-geru/He
 import { CatalinaGeruIntroduction } from "@/components/sections/catalina-geru/Introduction";
 import { CatalinaGeruDesignProcess } from "@/components/sections/catalina-geru/DesignProcess";
 import { CatalinaGeruGoals } from "@/components/sections/catalina-geru/Goals";
+import { CatalinaGeruImpact } from "@/components/sections/catalina-geru/Impact";
 import { CatalinaGeruProblem } from "@/components/sections/catalina-geru/Problem";
 import { CatalinaGeruQuickJump } from "@/components/sections/catalina-geru/QuickJump";
 import { CatalinaGeruResearchProcess } from "@/components/sections/catalina-geru/ResearchProcess";
@@ -19,6 +20,22 @@ import { CatalinaGeruOtherCaseStudies } from "@/components/sections/catalina-ger
 import { CatalinaGeruUsabilityTesting } from "@/components/sections/catalina-geru/UsabilityTesting";
 import { CatalinaGeruWireframing } from "@/components/sections/catalina-geru/Wireframing";
 import { SectionSeparator } from "@/components/ui/SectionSeparator";
+import {
+  CaseStudyStickyNav,
+  type CaseStudyStickyNavItem,
+} from "@/components/ui/CaseStudyStickyNav";
+
+const stickyNavItems: CaseStudyStickyNavItem[] = [
+  { label: "Introduction", href: "#introduction" },
+  { label: "Problem", href: "#problem" },
+  { label: "Goals", href: "#goals" },
+  { label: "Impact", href: "#impact" },
+  { label: "Process", href: "#process" },
+  { label: "Final designs", href: "#design" },
+  { label: "Next steps", href: "#next-steps" },
+  { label: "Learnings", href: "#learnings" },
+  { label: "Testimonial", href: "#client-experience" },
+];
 
 export const metadata: Metadata = {
   title: "Catalina Geru Jewelry — Case Study",
@@ -29,6 +46,7 @@ export const metadata: Metadata = {
 export default function CatalinaGeruCaseStudyPage() {
   return (
     <main>
+      <CaseStudyStickyNav items={stickyNavItems} />
       <CatalinaGeruCover />
       <CatalinaGeruHero />
       <CatalinaGeruQuickJump liveSiteHref="https://catalinageru.ro" />
@@ -41,6 +59,7 @@ export default function CatalinaGeruCaseStudyPage() {
       <SectionSeparator />
       <CatalinaGeruProblem />
       <CatalinaGeruGoals />
+      <CatalinaGeruImpact />
       <CatalinaGeruDesignProcess />
       <CatalinaGeruResearchProcess />
       <CatalinaGeruStrategy />

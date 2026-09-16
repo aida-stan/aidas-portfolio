@@ -105,7 +105,7 @@ const processSteps = [
 ] as const;
 
 const lightboxLinkClassName =
-  "block w-full overflow-hidden rounded-2xl shadow-[0_4px_4px_rgba(0,0,0,0.25)] transition-opacity hover:opacity-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-1000";
+  "block w-full rounded-2xl shadow-elevation-2 transition-opacity hover:opacity-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-1000";
 
 function SubsectionHeading({ icon, children }: { icon: string; children: React.ReactNode }) {
   return (
@@ -138,7 +138,7 @@ function GalleryImageLink({ image, sizes, className }: { image: GalleryImage; si
         width={image.width}
         height={image.height}
         sizes={sizes}
-        className="h-auto w-full"
+        className="h-auto w-full rounded-2xl"
       />
     </a>
   );
@@ -210,7 +210,7 @@ export function CatalinaGeruWireframing() {
           aria-hidden
           className="h-14 w-9 shrink-0 rotate-180 lg:h-[65px]"
         />
-        <h2 className="text-3xl font-bold text-gray-1000 lg:text-4xl">Wireframing</h2>
+        <h2 className="title-band-short">Wireframing</h2>
       </div>
 
       <div className={`flex flex-col gap-20 pt-8 lg:gap-24 lg:pt-0 ${containerClassName}`}>
@@ -242,7 +242,7 @@ export function CatalinaGeruWireframing() {
                 <SubsectionHeading icon="/images/catalina-geru/wireframing/icon-pencil-line.svg">
                   Sketch Ideation
                 </SubsectionHeading>
-                <div className="flex flex-col gap-[18px] text-lg text-gray-800 lg:text-gray-700">
+                <div className="flex flex-col gap-[18px] body-copy">
                   <p>
                     When sketching wireframe ideas for the pages in the sitemap, I drew inspiration from the market and
                     competitor research I had previously done.
@@ -267,7 +267,7 @@ export function CatalinaGeruWireframing() {
                 <SubsectionHeading icon="/images/catalina-geru/wireframing/icon-monitor-smartphone.svg">
                   Low Fidelity Wireframes
                 </SubsectionHeading>
-                <div className="flex flex-col gap-[18px] text-lg text-gray-800 lg:text-gray-700">
+                <div className="flex flex-col gap-[18px] body-copy">
                   <p>
                     The sketching phase helped me decide on which specific core sections should be included on each
                     individual page.
@@ -292,7 +292,7 @@ export function CatalinaGeruWireframing() {
               <div className="flex flex-col gap-5 lg:w-[600px] lg:shrink-0 lg:gap-8">
                 <div className="flex flex-col gap-5">
                   <h3 className="text-2xl font-bold text-gray-1000 lg:text-[28px]">Design System</h3>
-                  <div className="flex flex-col gap-4 text-lg text-gray-800 lg:text-gray-700">
+                  <div className="flex flex-col gap-4 body-copy">
                     <p>
                       In preparation for high-fidelity wireframes, I designed from scratch a{" "}
                       <span className="font-bold">scalable design system</span> that saves time, reduces technical debt

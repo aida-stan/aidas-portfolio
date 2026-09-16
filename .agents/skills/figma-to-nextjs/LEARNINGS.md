@@ -43,3 +43,7 @@ Project-specific corrections discovered during implementation. Append entries he
 ### 2026-08-27 — Highlight spans eat the following space
 **Don't:** put a literal space after `</Highlight>` and assume it renders — JSX can collapse it, producing “thoughtfulnessto” / “needsand”.
 **Do:** insert `{" "}` after each Highlight, matching homepage `Testimonials.tsx`.
+
+### 2026-09-15 — Screenshot shadow must follow PNG alpha, not the wrapper box
+**Don't:** put `box-shadow` + `rounded-lg` (and a CSS border) on a wrapper around a PNG that already has transparent rounded corners. `box-shadow` tracks the wrapper; positive spread also increases the shadow's radius, so the halo doesn't match the image.
+**Do:** use `drop-shadow-elevation-2` on the image so the shadow follows the PNG outline. If you need `box-shadow`, clip the image to the same radius on an inner `overflow-hidden` wrapper and keep the shadow on an equally sized outer wrapper with no extra border.

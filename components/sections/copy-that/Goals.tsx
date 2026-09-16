@@ -31,22 +31,22 @@ function GoalCard({
         <p className="text-base font-medium text-accent-900">{label}</p>
         <h3 className="text-2xl font-bold text-gray-800">{title}</h3>
       </div>
-      <p className="text-lg text-gray-700 lg:text-xl">{description}</p>
+      <p className="body-copy">{description}</p>
     </article>
   );
 }
 
 export function CopyThatGoals() {
   return (
-    <section className="bg-white pb-16 lg:pb-20">
+    <section id="goals" className="bg-white pb-16 lg:pb-20">
       <div className="bg-accent-50 py-6 lg:py-10">
         <div className={containerClassName}>
-          <h2 className="text-5xl font-bold text-gray-1000">Goals</h2>
+          <h2 className="title-band-full">Goals</h2>
         </div>
       </div>
 
       <div className={`flex flex-col gap-8 pt-8 lg:gap-12 lg:pt-12 ${containerClassName}`}>
-        <div className="mx-auto flex max-w-xl flex-col gap-4 text-lg text-gray-700 lg:text-xl">
+        <div className="mx-auto flex max-w-xl flex-col gap-4 body-copy">
           <p>My goal was not to reinvent the brand or over-design the pages.</p>
           <p>
             In a 16-hour sprint, the priority was to{" "}

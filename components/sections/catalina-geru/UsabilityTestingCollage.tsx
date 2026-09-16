@@ -38,7 +38,7 @@ function getHeaderHeight() {
 }
 
 function PolaroidFrame({ children }: { children: ReactNode }) {
-  return <div className="rounded-2xl bg-accent-50 p-2 shadow-[0_4px_2px_rgba(0,0,0,0.25)]">{children}</div>;
+  return <div className="rounded-2xl bg-accent-50 p-2 shadow-elevation-2">{children}</div>;
 }
 
 type UsabilityTestingCollageProps = {

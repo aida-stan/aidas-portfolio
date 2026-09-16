@@ -32,17 +32,17 @@ function GoalCard({
         <p className="text-base font-medium text-accent-900">{label}</p>
         <h3 className="text-2xl font-bold text-gray-800">{title}</h3>
       </div>
-      <p className="text-lg text-gray-700 lg:text-xl">{description}</p>
+      <p className="body-copy">{description}</p>
     </article>
   );
 }
 
 export function HorisonMarketingGoals() {
   return (
-    <section className="bg-white pb-16 lg:pb-20">
+    <section id="goals" className="bg-white pb-16 lg:pb-20">
       <div className="bg-accent-50 py-6 lg:py-10">
         <div className={containerClassName}>
-          <h2 className="text-5xl font-bold text-gray-1000">Goals</h2>
+          <h2 className="title-band-full">Goals</h2>
         </div>
       </div>
 

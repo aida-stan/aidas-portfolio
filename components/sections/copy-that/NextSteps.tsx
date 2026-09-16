@@ -36,7 +36,7 @@ const trackItems: ReactNode[] = [
 
 export function CopyThatNextSteps() {
   return (
-    <section className="bg-white pb-16 lg:pb-20">
+    <section id="next-steps" className="bg-white pb-16 lg:pb-20">
       <div className={containerClassName}>
         <div className="flex flex-col gap-6 lg:mx-auto lg:max-w-[600px] lg:gap-8">
           <div className="flex flex-col lg:gap-2">
@@ -44,7 +44,7 @@ export function CopyThatNextSteps() {
             <h2 className="text-4xl font-bold text-gray-1000">Next Steps</h2>
           </div>
 
-          <div className="flex flex-col gap-4 text-lg text-gray-700 lg:text-xl">
+          <div className="flex flex-col gap-4 body-copy">
             {paragraphs.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
             ))}

@@ -1,17 +1,46 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/Button";
+import { AlertCircle } from "@/components/ui/icons/AlertCircle";
 import { ArrowRight } from "@/components/ui/icons/ArrowRight";
 import { cn } from "@/lib/utils";
 
 const fieldClass = "w-full rounded-lg bg-gray-100 px-5 py-3 text-lg text-gray-1000 placeholder:text-gray-500";
 
-type SubmitState = "idle" | "loading" | "success" | "error";
+const ERROR_SCROLL_BOTTOM_OFFSET = 50;
 
-export function ContactForm() {
+function scrollFormBottomIntoView(form: HTMLElement) {
+  const overflow = form.getBoundingClientRect().bottom - (window.innerHeight - ERROR_SCROLL_BOTTOM_OFFSET);
+  if (overflow <= 0) return;
+
+  const behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+
+  window.scrollBy({ top: overflow, behavior });
+}
+
+type SubmitState = "idle" | "loading" | "error";
+
+type ContactFormProps = {
+  onSuccess: () => void;
+};
+
+export function ContactForm({ onSuccess }: ContactFormProps) {
+  const formRef = useRef<HTMLFormElement>(null);
   const [submitState, setSubmitState] = useState<SubmitState>("idle");
+
+  useEffect(() => {
+    if (submitState !== "error") return;
+    const form = formRef.current;
+    if (!form) return;
+
+    const frame = requestAnimationFrame(() => {
+      scrollFormBottomIntoView(form);
+    });
+
+    return () => cancelAnimationFrame(frame);
+  }, [submitState]);
 
   const onSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -30,7 +59,7 @@ export function ContactForm() {
 
       if (data.success) {
         form.reset();
-        setSubmitState("success");
+        onSuccess();
       } else {
         setSubmitState("error");
       }
@@ -43,6 +72,7 @@ export function ContactForm() {
 
   return (
     <form
+      ref={formRef}
       className="flex w-full flex-col gap-4"
       onSubmit={onSubmit}>
       <div className="flex flex-col gap-[18px] lg:flex-row lg:gap-4">
@@ -73,21 +103,27 @@ export function ContactForm() {
         className={cn(fieldClass, "min-h-40 resize-y")}
       />
 
-      <div className="relative">
+      <div className="relative flex flex-col gap-5">
         <Button
           type="submit"
           variant="primary"
           disabled={isLoading}
-          icon={<ArrowRight className="size-4 shrink-0" />}
-          className="shadow-[0_4px_2px_rgba(0,0,0,0.25)]"
-        >
+          icon={<ArrowRight className="size-4 shrink-0" />}>
           {isLoading ? "Sending…" : "Send message"}
         </Button>
 
+        {submitState === "error" && (
+          <div
+            className="flex items-center gap-4 overflow-hidden rounded-lg border border-error-80 bg-error-90 px-7 py-5"
+            role="alert">
+            <AlertCircle className="size-10 shrink-0" />
+            <p className="text-base text-error-10">Something weird happened. Please try again.</p>
+          </div>
+        )}
+
         <div
           className="pointer-events-none absolute top-[-44px] left-[calc(100%-35px)] hidden w-[183px] lg:block"
-          aria-hidden
-        >
+          aria-hidden>
           <Image
             src="/images/contact/paper-plane.png"
             alt=""
@@ -99,21 +135,6 @@ export function ContactForm() {
           />
         </div>
       </div>
-
-      {submitState === "success" && (
-        <p
-          className="text-center text-lg text-gray-600"
-          role="status">
-          Thanks — your message was sent successfully.
-        </p>
-      )}
-      {submitState === "error" && (
-        <p
-          className="text-center text-lg text-gray-600"
-          role="alert">
-          Something went wrong. Please try again or email me directly.
-        </p>
-      )}
     </form>
   );
 }

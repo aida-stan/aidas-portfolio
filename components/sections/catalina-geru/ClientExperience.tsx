@@ -8,7 +8,7 @@ function Highlight({ children }: { children: React.ReactNode }) {
 
 export function CatalinaGeruClientExperience() {
   return (
-    <section className="bg-accent-50 py-8 lg:py-12">
+    <section id="client-experience" className="bg-accent-50 py-8 lg:py-12">
       <div className={containerClassName}>
         <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between lg:gap-10">
           <div className="flex shrink-0 flex-col gap-2 lg:max-w-sm">
@@ -23,7 +23,7 @@ export function CatalinaGeruClientExperience() {
             />
 
             <div className="flex min-w-0 flex-1 flex-col gap-5">
-              <div className="space-y-4 text-lg text-gray-800 lg:text-gray-700">
+              <div className="space-y-4 body-copy">
                 <p>
                   &ldquo;I&apos;m really glad I chose to work with Aida on my online store. She
                   redesigned my entire ecommerce store for a better user experience and higher
@@ -52,10 +52,10 @@ export function CatalinaGeruClientExperience() {
                   className="size-16 shrink-0 rounded-full object-cover"
                 />
                 <div className="flex flex-col gap-1">
-                  <p className="text-base font-light text-gray-800 lg:text-gray-700">
+                  <p className="text-lg font-light text-gray-800 lg:text-xl">
                     Cătălina Geru
                   </p>
-                  <p className="text-xl font-bold text-gray-900 lg:text-gray-800">Brand Owner</p>
+                  <p className="text-xl font-bold text-gray-800 lg:text-2xl">Brand Owner</p>
                 </div>
               </div>
             </div>

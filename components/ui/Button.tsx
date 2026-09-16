@@ -26,12 +26,12 @@ type ButtonAsButtonProps = ButtonBaseProps & {
 type ButtonProps = ButtonAsLinkProps | ButtonAsButtonProps;
 
 const variantClasses: Record<ButtonVariant, string> = {
-  primary: "bg-accent-900 text-accent-50 font-black hover:bg-accent-800",
+  primary: "bg-accent-900 text-gray-50 font-black hover:bg-accent-800",
   secondary: "border border-accent-700 text-gray-1000 font-bold hover:bg-accent-50",
 };
 
 const disabledVariantClasses: Record<ButtonVariant, string> = {
-  primary: "bg-accent-900 text-accent-50 font-black",
+  primary: "bg-accent-900 text-gray-50 font-black",
   secondary: "border border-accent-700 text-gray-1000 font-bold",
 };
 

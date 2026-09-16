@@ -27,7 +27,7 @@ function scrollToHash(hash: string, updateHistory: boolean) {
   return true;
 }
 
-function scrollToTop(updateHistory: boolean) {
+export function scrollToTop(updateHistory: boolean) {
   window.scrollTo({ top: 0, behavior: scrollBehavior() });
 
   if (updateHistory && window.location.hash) {

@@ -21,6 +21,7 @@
 /build
 
 # misc
+.worktrees/
 .DS_Store
 *.pem
 
@@ -43,3 +44,7 @@ next-env.d.ts
 # cloudflare / opennext
 .open-next
 .wrangler
+
+.superpowers
+.scratch
+docs/

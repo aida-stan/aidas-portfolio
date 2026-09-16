@@ -112,7 +112,7 @@ function DirectionColumn({
             data-pswp-width={direction.image.fullWidth}
             data-pswp-height={direction.image.fullHeight}
             aria-label={`View ${direction.image.alt}`}
-            className="block overflow-hidden rounded-lg border border-gray-200 shadow-[0_4px_4px_rgba(0,0,0,0.25)] transition-opacity hover:opacity-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-1000 lg:shadow-[0_1px_2px_rgba(0,0,0,0.3),0_1px_3px_1px_rgba(0,0,0,0.15)]"
+            className="block rounded-lg transition-opacity hover:opacity-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-1000"
           >
             <Image
               src={direction.image.src}
@@ -120,7 +120,7 @@ function DirectionColumn({
               width={direction.image.width}
               height={direction.image.height}
               sizes={sizes}
-              className="h-auto w-full"
+              className="block h-auto w-full drop-shadow-elevation-2"
             />
           </a>
           <figcaption className="absolute bottom-[calc(100%-8px)] left-1/2 z-10 -translate-x-1/2 whitespace-nowrap rounded-lg border border-accent-1000 bg-white px-5 py-1 font-cursive text-2xl text-gray-1000 lg:hidden">
@@ -134,7 +134,7 @@ function DirectionColumn({
                 className="mt-1.5 size-2 shrink-0 rounded-full bg-accent-800"
                 aria-hidden
               />
-              <span className="text-lg text-gray-700">{note}</span>
+              <span className="body-copy">{note}</span>
             </li>
           ))}
         </ul>
@@ -156,7 +156,7 @@ export function CopyThatDesignDirection() {
           aria-hidden
           className="h-14 w-9 shrink-0 rotate-180 lg:h-16.25"
         />
-        <h2 className="text-3xl font-bold text-gray-1000 lg:text-4xl">
+        <h2 className="title-band-short">
           Design direction
         </h2>
       </div>

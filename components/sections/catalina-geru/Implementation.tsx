@@ -3,28 +3,21 @@ const containerClassName = "mx-auto w-full max-w-xl px-5 lg:max-w-6xl lg:px-10";
 export function CatalinaGeruImplementation() {
   return (
     <section className="bg-white">
-      <div className="bg-accent-50 py-6 lg:py-10">
-        <div className={containerClassName}>
-          <div className="flex flex-col gap-1 lg:gap-0">
-            <p className="text-xl font-medium text-accent-900">Collaboration</p>
-            <div className="flex items-center gap-2">
-              <h2 className="text-4xl font-bold text-gray-1000">Implementation</h2>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/images/catalina-geru/design-process/process-sparkle.svg"
-                alt=""
-                width={36}
-                height={69}
-                aria-hidden
-                className="h-16 w-9 shrink-0 lg:h-[65px]"
-              />
-            </div>
-          </div>
-        </div>
+      <div className="flex w-full items-center gap-1 bg-accent-50 px-5 py-5 lg:w-fit lg:gap-3 lg:rounded-r-2xl lg:py-10 lg:pr-12 lg:pl-40">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/images/catalina-geru/design-process/process-sparkle.svg"
+          alt=""
+          width={36}
+          height={69}
+          aria-hidden
+          className="h-14 w-9 shrink-0 rotate-180 lg:h-[65px]"
+        />
+        <h2 className="title-band-short">Implementation</h2>
       </div>
 
       <div className={`pt-8 lg:flex lg:justify-center lg:pt-12 ${containerClassName}`}>
-        <div className="flex flex-col gap-4 text-lg text-gray-800 lg:max-w-[600px] lg:text-gray-700">
+        <div className="flex flex-col gap-4 body-copy lg:max-w-[600px]">
           <p>
             Partnered closely with a developer to ensure smooth implementation, aligning design
             decisions with technical constraints and opportunities from the start

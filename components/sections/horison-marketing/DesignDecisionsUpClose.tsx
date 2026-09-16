@@ -117,7 +117,7 @@ function DecisionCard({ decision }: { decision: Decision }) {
           data-pswp-width={decision.image.fullWidth}
           data-pswp-height={decision.image.fullHeight}
           aria-label={`View ${decision.image.alt}`}
-          className="block overflow-hidden rounded-2xl shadow-[0_1px_4px_rgba(12,12,13,0.1),0_1px_4px_rgba(12,12,13,0.05)] transition-opacity hover:opacity-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-1000"
+          className="block rounded-2xl shadow-elevation-2 transition-opacity hover:opacity-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-1000"
         >
           <Image
             src={decision.image.src}
@@ -125,14 +125,14 @@ function DecisionCard({ decision }: { decision: Decision }) {
             width={decision.image.width}
             height={decision.image.height}
             sizes={decision.image.sizes}
-            className="h-auto w-full"
+            className="h-auto w-full rounded-2xl"
           />
         </a>
         <ul className="flex flex-col gap-3">
           {decision.notes.map((note) => (
             <li
               key={note}
-              className="flex items-start gap-2 text-lg text-gray-800"
+              className="flex items-start gap-2 body-copy"
             >
               <span
                 className="flex h-[1lh] shrink-0 items-center"
@@ -152,7 +152,7 @@ function DecisionCard({ decision }: { decision: Decision }) {
 export function HorisonMarketingDesignDecisionsUpClose() {
   return (
     <section className="overflow-visible bg-white">
-      <div className="flex w-full items-center gap-3 rounded-r-2xl bg-accent-50 px-5 py-5 lg:w-fit lg:py-6 lg:pr-12 lg:pl-40">
+      <div className="flex w-full items-center gap-3 bg-accent-50 px-5 py-5 lg:w-fit lg:rounded-r-2xl lg:py-6 lg:pr-12 lg:pl-40">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src="/images/horison/ui-libraries-and-frameworks/2-row-title-detail_icon.svg"
@@ -171,7 +171,7 @@ export function HorisonMarketingDesignDecisionsUpClose() {
           aria-hidden
           className="hidden h-16.25 w-9 shrink-0 lg:block"
         />
-        <h2 className="text-3xl font-bold text-gray-1000 lg:text-4xl">
+        <h2 className="title-band-short">
           Design decisions up close
         </h2>
       </div>

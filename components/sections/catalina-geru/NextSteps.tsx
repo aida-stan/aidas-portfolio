@@ -10,7 +10,7 @@ const nextSteps = [
 
 export function CatalinaGeruNextSteps() {
   return (
-    <section className="bg-white pb-20 lg:py-10">
+    <section id="next-steps" className="bg-white pb-20 lg:py-10">
       <div className={containerClassName}>
         <div className="flex flex-col gap-6 lg:mx-auto lg:max-w-[600px] lg:gap-8">
           <div className="flex flex-col lg:gap-2">
@@ -18,7 +18,7 @@ export function CatalinaGeruNextSteps() {
             <h2 className="text-4xl font-bold text-gray-1000">Next Steps</h2>
           </div>
 
-          <ul className="list-disc space-y-2 pl-6 text-lg text-gray-800 lg:text-gray-700">
+          <ul className="list-disc space-y-2 pl-6 body-copy">
             {nextSteps.map((step) => (
               <li key={step}>{step}</li>
             ))}

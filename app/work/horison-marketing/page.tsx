@@ -13,6 +13,21 @@ import { HorisonMarketingLearningsChallenges } from "@/components/sections/horis
 import { HorisonMarketingClientExperience } from "@/components/sections/horison-marketing/ClientExperience";
 import { HorisonMarketingOtherCaseStudies } from "@/components/sections/horison-marketing/OtherCaseStudies";
 import { SectionSeparator } from "@/components/ui/SectionSeparator";
+import {
+  CaseStudyStickyNav,
+  type CaseStudyStickyNavItem,
+} from "@/components/ui/CaseStudyStickyNav";
+
+const stickyNavItems: CaseStudyStickyNavItem[] = [
+  { label: "Introduction", href: "#introduction" },
+  { label: "Problem", href: "#problem" },
+  { label: "Goals", href: "#goals" },
+  { label: "Process", href: "#process" },
+  { label: "Final designs", href: "#final-designs" },
+  { label: "Next steps", href: "#next-steps" },
+  { label: "Learnings", href: "#learnings" },
+  { label: "Testimonial", href: "#client-experience" },
+];
 
 export const metadata: Metadata = {
   title: "Horison Marketing — Case Study",
@@ -23,6 +38,7 @@ export const metadata: Metadata = {
 export default function HorisonMarketingCaseStudyPage() {
   return (
     <main>
+      <CaseStudyStickyNav items={stickyNavItems} />
       <HorisonMarketingCover />
       <HorisonMarketingHero />
       <HorisonMarketingIntroduction />

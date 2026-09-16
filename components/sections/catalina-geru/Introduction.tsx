@@ -1,6 +1,6 @@
 export function CatalinaGeruIntroduction() {
   return (
-    <section className="bg-white py-12">
+    <section id="introduction" className="bg-white py-12">
       <div className="mx-auto w-full max-w-xl px-5 lg:max-w-6xl lg:px-10">
         <div className="mx-auto flex max-w-xl flex-col gap-10 lg:gap-14">
           <div className="flex flex-col gap-3 lg:gap-4">
@@ -8,7 +8,7 @@ export function CatalinaGeruIntroduction() {
               <p className="text-xl font-medium text-accent-900">Introduction</p>
               <h2 className="text-4xl font-bold text-gray-1000">The brand</h2>
             </div>
-            <div className="flex flex-col gap-3 text-lg text-gray-700">
+            <div className="flex flex-col gap-3 body-copy">
               <p>
                 Catalina Geru is a <span className="font-bold">custom jewelry brand</span> with a
                 growing and engaged social following, offering handcrafted, high-quality pieces.
@@ -23,7 +23,7 @@ export function CatalinaGeruIntroduction() {
 
           <div className="flex flex-col gap-3 lg:gap-4">
             <h2 className="text-4xl font-bold text-gray-1000">My role</h2>
-            <div className="flex flex-col gap-3 text-lg text-gray-700">
+            <div className="flex flex-col gap-3 body-copy">
               <p>
                 I was the <span className="font-bold">sole Product Designer</span> responsible for
                 the <span className="font-bold">end-to-end redesign</span> of the website, owning

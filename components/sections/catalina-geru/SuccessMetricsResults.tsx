@@ -55,7 +55,7 @@ export function CatalinaGeruSuccessMetricsResults() {
           </div>
 
           <div className="flex flex-col gap-5">
-            <p className="text-lg text-gray-800 lg:text-base lg:text-gray-700">
+            <p className="body-copy">
               Here are some of the metrics we measured after 1 month of going live:
             </p>
 

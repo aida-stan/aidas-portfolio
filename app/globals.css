@@ -62,20 +62,67 @@ body {
   /* Semantic — from Figma Master doc */
   --color-success: #16a34a;
   --color-error: #991b1b;
+  --color-error-10: #410e0b;
+  --color-error-40: #b3261e;
+  --color-error-80: #f2b8b5;
+  --color-error-90: #f9dedc;
 
   --transition-duration-800: 800ms;
-}
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --animate-wiggle: wiggle 700ms ease-in-out 400ms;
+  --animate-wiggle-again: wiggle-again 700ms ease-in-out;
+
+  --breakpoint-wide: 1440px;
+
+  --shadow-sticky-nav-desktop: -2px 4px 7.8px rgb(0 0 0 / 0.18);
+  --shadow-sticky-nav-mobile: -4px 4px 7.8px rgb(0 0 0 / 0.18);
+  /* M3/Elevation Light — Material 3 Design Kit */
+  --shadow-elevation-1: 0 1px 2px 0 rgb(0 0 0 / 0.3), 0 1px 3px 1px rgb(0 0 0 / 0.15);
+  --shadow-elevation-2: 0 1px 2px 0 rgb(0 0 0 / 0.3), 0 2px 6px 2px rgb(0 0 0 / 0.15);
+  --shadow-elevation-3: 0 1px 3px 0 rgb(0 0 0 / 0.3), 0 4px 8px 3px rgb(0 0 0 / 0.15);
+  --shadow-back-to-top: var(--shadow-elevation-1);
+  --shadow-back-to-top-hover: var(--shadow-elevation-2);
+  --shadow-case-study-card: var(--shadow-elevation-3);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
+}
+
+::selection {
+  background-color: #fef9c3;
+  color: inherit;
+}
+
+::-moz-selection {
+  background-color: #fef9c3;
+  color: inherit;
+}
+
+@media (min-width: 1440px) {
+  .case-study-sticky-nav {
+    top: 20px;
+    transition:
+      top 300ms ease-in-out,
+      opacity 300ms ease-in-out;
+  }
+
+  html:not([data-header-hidden]) .case-study-sticky-nav {
+    top: calc(var(--header-height) + 20px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .case-study-sticky-nav {
+    transition: none;
+  }
+}
+
+/* Follows image alpha so rounded PNG screenshots keep a matching shadow radius.
+   box-shadow + spread inflates border-radius and tracks the wrapper, not the pixels. */
+@utility drop-shadow-elevation-2 {
+  filter: drop-shadow(0 1px 2px rgb(0 0 0 / 0.3)) drop-shadow(0 2px 6px rgb(0 0 0 / 0.15));
 }
 
 @utility section-noise {
@@ -92,8 +139,94 @@ body {
   }
 }
 
-.tools-logo-carousel .swiper-wrapper {
-  transition-timing-function: linear !important;
+.tools-logo-carousel {
+  /* Keep tooltips inside the clip box (overflow-y:visible is unreliable with overflow-x). */
+  overflow: hidden;
+}
+
+.tools-logo-item {
+  overflow: visible;
+}
+
+.tools-logo-item.is-open {
+  z-index: 2;
+  position: relative;
+}
+
+.separator-dot-visual {
+  pointer-events: none;
+  opacity: 1;
+  transition: opacity 200ms ease-out;
+}
+
+.separator-dot-visual.is-eaten {
+  opacity: 0;
+  transition: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tools-logo-item:hover {
+    z-index: 2;
+    position: relative;
+  }
+
+  .tool-logo:hover .tool-tooltip {
+    pointer-events: auto;
+    opacity: 1;
+  }
+}
+
+@layer utilities {
+  @media (hover: hover) {
+    .back-to-top:hover {
+      background-color: var(--color-accent-900);
+      color: var(--color-accent-50);
+      --tw-shadow: var(--shadow-back-to-top-hover);
+      box-shadow:
+        var(--tw-inset-shadow), var(--tw-inset-ring-shadow),
+        var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+    }
+  }
+
+  .back-to-top:active {
+    background-color: var(--color-accent-900);
+    color: var(--color-accent-50);
+    --tw-shadow: var(--shadow-back-to-top);
+    box-shadow:
+      var(--tw-inset-shadow), var(--tw-inset-ring-shadow),
+      var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .separator-dot-visual {
+    transition: none;
+  }
+}
+
+.tool-logo.is-open .tool-tooltip {
+  pointer-events: auto;
+  opacity: 1;
+}
+
+.cursor-hero-pen {
+  cursor:
+    url("/cursors/hero-pen.png") 1 1,
+    url("/cursors/hero-pen.svg") 1 1,
+    crosshair;
+}
+
+/* Case-study yellow title bands — Satoshi 700/800/900 Semibold, Grey 1000 */
+@utility title-band-full {
+  @apply text-4xl font-semibold text-gray-1000 lg:text-5xl;
+}
+
+@utility title-band-short {
+  @apply text-3xl font-semibold text-gray-1000 lg:text-4xl;
+}
+
+@utility body-copy {
+  @apply text-lg text-gray-700 lg:text-xl;
 }
 
 @utility title-underline-draw {
@@ -107,9 +240,56 @@ body {
   clip-path: inset(0);
 }
 
+@keyframes wiggle {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  20% {
+    transform: rotate(16deg);
+  }
+  40% {
+    transform: rotate(-12deg);
+  }
+  60% {
+    transform: rotate(8deg);
+  }
+  80% {
+    transform: rotate(-4deg);
+  }
+}
+
+@keyframes wiggle-again {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  20% {
+    transform: rotate(16deg);
+  }
+  40% {
+    transform: rotate(-12deg);
+  }
+  60% {
+    transform: rotate(8deg);
+  }
+  80% {
+    transform: rotate(-4deg);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .title-underline-draw {
     clip-path: inset(0);
+    transition: none;
+  }
+
+  .animate-wiggle,
+  .animate-wiggle-again {
+    animation: none;
+  }
+
+  .tool-tooltip {
     transition: none;
   }
 }
@@ -129,4 +309,27 @@ body {
     0 8px 24px rgb(0 0 0 / 0.18);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
+}
+
+@utility tool-tooltip {
+  position: absolute;
+  bottom: calc(100% - 4px);
+  left: 50%;
+  z-index: 2;
+  transform: translateX(-50%);
+  padding: 4px 8px;
+  border: 1px solid rgb(255 255 255 / 0.16);
+  border-radius: 8px;
+  background:
+    linear-gradient(145deg, rgb(255 255 255 / 0.28) 0%, rgb(255 255 255 / 0.16) 55%, rgb(255 255 255 / 0.1) 100%),
+    rgb(10 10 10 / 0.94);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.22),
+    0 8px 24px rgb(0 0 0 / 0.18);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 300ms ease;
+  user-select: none;
 }

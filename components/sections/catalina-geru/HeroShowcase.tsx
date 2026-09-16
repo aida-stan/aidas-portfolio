@@ -6,28 +6,32 @@ import { cn } from "@/lib/utils";
 
 const phones = [
   {
-    src: "/images/catalina-geru/hero/mobile-mockup-left.png",
+    src: "/images/catalina-geru/project-entrance-animation/mobile-mockup-left.png",
     alt: "Catalina Geru jewelry product catalog on mobile",
     width: 448,
     height: 778,
     direction: "down" as const,
-    className: "left-[-8%] top-0 z-0 w-[36%] lg:left-[5%] lg:-top-14 lg:w-[27%]",
+    // Resting: bottom edge 56px from container bottom
+    className: "bottom-14 left-[-8%] z-0 w-[36%] lg:left-[5%] lg:w-[27%]",
   },
   {
-    src: "/images/catalina-geru/hero/mobile-mockup-right.png",
+    src: "/images/catalina-geru/project-entrance-animation/mobile-mockup-right.png",
     alt: "Catalina Geru product detail page on mobile",
     width: 446,
     height: 778,
     direction: "down" as const,
-    className: "right-[-8%] top-0 z-0 w-[36%] lg:right-[5%] lg:-top-14 lg:w-[27%]",
+    // Resting: bottom edge 56px from container bottom
+    className: "bottom-14 right-[-8%] z-0 w-[36%] lg:right-[5%] lg:w-[27%]",
   },
   {
-    src: "/images/catalina-geru/hero/mobile-mockup-center.png",
+    src: "/images/catalina-geru/project-entrance-animation/mobile-mockup-center.png",
     alt: "Catalina Geru about page on mobile",
     width: 446,
     height: 681,
     direction: "up" as const,
-    className: "bottom-0 left-1/2 z-10 w-[36%] -translate-x-1/2 lg:w-[27%]",
+    // Resting: 12px below logo (logo bottom = top-5+h-7 / lg:top-8+h-14)
+    className:
+      "left-1/2 top-[60px] z-10 w-[36%] -translate-x-1/2 lg:top-[100px] lg:w-[27%]",
   },
 ] as const;
 
@@ -39,14 +43,14 @@ type AnimatedPhoneProps = (typeof phones)[number] & {
 
 function phoneMotionClasses(direction: "down" | "up", hasEntered: boolean) {
   if (hasEntered) {
-    // END — visible resting position
-    return direction === "down"
-      ? "-translate-y-20 opacity-100 lg:translate-y-14"
-      : "translate-y-10 lg:translate-y-2 opacity-100";
+    // END — resting layout position (no extra offset)
+    return "translate-y-0 opacity-100";
   }
 
-  // START — hidden, before transition (center: y-40 → END y-30, slides up ~40px)
-  return direction === "down" ? "-translate-y-40 opacity-0 lg:-translate-y-30" : "translate-y-40 opacity-0";
+  // START — offset from resting position (~80px travel)
+  return direction === "down"
+    ? "-translate-y-20 opacity-0"
+    : "translate-y-20 opacity-0";
 }
 
 function AnimatedPhone({ src, alt, width, height, direction, className, animationState }: AnimatedPhoneProps) {
@@ -109,7 +113,7 @@ export function CatalinaGeruHeroShowcase() {
       <div className="mx-auto w-full max-w-xl px-5 lg:max-w-6xl lg:px-10">
         <div
           ref={stageRef}
-          className="relative aspect-436/330 sm:aspect-auto sm:h-[330px] overflow-hidden rounded-2xl bg-accent-50 lg:h-[580px]">
+          className="relative aspect-436/330 overflow-hidden rounded-2xl bg-accent-50 sm:aspect-auto sm:h-[330px] lg:h-[580px]">
           {phones.map((phone) => (
             <AnimatedPhone
               key={phone.src}
@@ -119,7 +123,7 @@ export function CatalinaGeruHeroShowcase() {
           ))}
 
           <Image
-            src="/images/catalina-geru/hero/logo.png"
+            src="/images/catalina-geru/project-entrance-animation/logo.png"
             alt="Catalina Geru"
             width={345}
             height={96}

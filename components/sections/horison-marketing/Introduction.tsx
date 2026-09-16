@@ -1,6 +1,6 @@
 export function HorisonMarketingIntroduction() {
   return (
-    <section className="bg-white py-12">
+    <section id="introduction" className="bg-white py-12">
       <div className="mx-auto w-full max-w-xl px-5 lg:max-w-6xl lg:px-10">
         <div className="mx-auto flex max-w-xl flex-col gap-10 lg:gap-14">
           <div className="flex flex-col gap-3 lg:gap-4">
@@ -8,7 +8,7 @@ export function HorisonMarketingIntroduction() {
               <p className="text-xl font-medium text-accent-900">Introduction</p>
               <h2 className="text-4xl font-bold text-gray-1000">The brand</h2>
             </div>
-            <p className="text-lg text-gray-700 lg:text-xl lg:text-gray-800">
+            <p className="body-copy">
               Horison Marketing is a full-service UK Amazon agency helping
               brands grow across global marketplaces. Its teams optimize both
               the written and visual parts of Amazon listings, including product
@@ -18,7 +18,7 @@ export function HorisonMarketingIntroduction() {
 
           <div className="flex flex-col gap-3 lg:gap-4">
             <h2 className="text-4xl font-bold text-gray-1000">My role</h2>
-            <p className="text-lg text-gray-700 lg:text-xl lg:text-gray-800">
+            <p className="body-copy">
               I joined the project as the{" "}
               <span className="font-bold">Product Designer</span>{" "}
               responsible for defining and designing the initial MVP alongside a

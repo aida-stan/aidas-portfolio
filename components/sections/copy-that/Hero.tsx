@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { Tag } from "@/components/ui/Tag";
+import { TiltChip } from "@/components/ui/TiltChip";
 
 const tags = [
   "UX/UI Design",
@@ -79,9 +80,11 @@ export function CopyThatHero() {
           <div className="flex flex-col gap-8 lg:flex-row lg:items-start lg:gap-16">
             <div className="flex flex-1 flex-col gap-8 lg:gap-10">
               <div className="flex flex-col gap-3">
-                <div className="flex flex-wrap gap-2">
+                <div className="flex flex-wrap items-center gap-2">
                   {tags.map((tag) => (
-                    <Tag key={tag}>{tag}</Tag>
+                    <TiltChip key={tag}>
+                      <Tag className="inline-flex">{tag}</Tag>
+                    </TiltChip>
                   ))}
                 </div>
 
@@ -89,7 +92,7 @@ export function CopyThatHero() {
                   Two Conversion-Focused Landing Pages in a 16-Hour Sprint
                 </h1>
 
-                <p className="text-2xl font-medium text-gray-700 lg:text-gray-800">
+                <p className="text-xl font-medium text-gray-700 lg:text-2xl">
                   From text-heavy checkout pages to persuasive, scannable product
                   experiences, complete with assets - in only two days
                 </p>
@@ -99,7 +102,7 @@ export function CopyThatHero() {
                 <h2 className="text-xl font-medium text-accent-900">
                   Project overview
                 </h2>
-                <div className="flex flex-col gap-3 text-lg text-gray-800 lg:text-xl lg:text-gray-700">
+                <div className="flex flex-col gap-3 body-copy">
                   {overviewParagraphs.map((paragraph) => (
                     <p key={paragraph}>{paragraph}</p>
                   ))}
