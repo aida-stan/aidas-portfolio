@@ -91,10 +91,14 @@ export function AboutCollage() {
   }, [prefersReducedMotion]);
 
   useEffect(() => {
-    const root = rootRef.current;
-    const ring = ringRef.current;
-    const hit = hitRef.current;
-    if (!root || !ring || !hit) return;
+    const rootEl = rootRef.current;
+    const ringEl = ringRef.current;
+    const hitEl = hitRef.current;
+    if (!rootEl || !ringEl || !hitEl) return;
+    // Re-bind after the guard so nested functions keep the narrowed element types.
+    const root = rootEl;
+    const ring = ringEl;
+    const hit = hitEl;
 
     const spin = spinRef.current;
     spin.velocity = idleTargetVelocity(spin.paused, prefersReducedMotion, spin.idleSign);

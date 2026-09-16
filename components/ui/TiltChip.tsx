@@ -36,9 +36,12 @@ export function TiltChip({
   );
 
   useEffect(() => {
-    const shell = shellRef.current;
-    const face = faceRef.current;
-    if (!shell || !face || prefersReducedMotion) return;
+    const shellEl = shellRef.current;
+    const faceEl = faceRef.current;
+    if (!shellEl || !faceEl || prefersReducedMotion) return;
+    // Re-bind after the guard so nested functions keep the narrowed element types.
+    const shell = shellEl;
+    const face = faceEl;
 
     function resetFace() {
       face.style.transition = "";
