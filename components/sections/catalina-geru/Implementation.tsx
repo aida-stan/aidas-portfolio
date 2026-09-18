@@ -2,7 +2,7 @@ const containerClassName = "mx-auto w-full max-w-xl px-5 lg:max-w-6xl lg:px-10";
 
 export function CatalinaGeruImplementation() {
   return (
-    <section className="bg-white">
+    <section id="implementation" className="bg-white">
       <div className="flex w-full items-center gap-1 bg-accent-50 px-5 py-5 lg:w-fit lg:gap-3 lg:rounded-r-2xl lg:py-10 lg:pr-12 lg:pl-40">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img

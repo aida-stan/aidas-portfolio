@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { ImageLightboxGallery } from "@/components/ui/ImageLightboxGallery";
+import { ProblemTitleBand } from "@/components/ui/ProblemTitleBand";
 import { cn } from "@/lib/utils";
 
 const problemImages = {
@@ -94,19 +95,7 @@ function ProblemBlock({ label, title, reverseOnDesktop = false, image, children 
 export function CatalinaGeruProblem() {
   return (
     <section id="problem" className="overflow-visible bg-white pb-16 lg:pb-20">
-      <div className="overflow-visible bg-accent-50 py-6 lg:py-10">
-        <div className={cn("relative overflow-visible", containerClassName)}>
-          <h2 className="title-band-full">Problem</h2>
-          <Image
-            src="/images/catalina-geru/problem/problem-arrow.png"
-            alt=""
-            width={271}
-            height={169}
-            className="pointer-events-none absolute top-4 left-48 hidden w-[178px] max-w-none lg:block"
-            aria-hidden
-          />
-        </div>
-      </div>
+      <ProblemTitleBand />
 
       <div className={cn("flex flex-col gap-16 pt-8 lg:gap-16 lg:pt-12", containerClassName)}>
         <div className="mx-auto flex max-w-xl flex-col gap-3 body-copy">

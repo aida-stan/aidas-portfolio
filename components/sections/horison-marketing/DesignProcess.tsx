@@ -1,4 +1,9 @@
-import Image from "next/image";
+import {
+  DesignProcessImage,
+  designProcessStepLinkClassName,
+  type DesignProcessHotspot,
+} from "@/components/ui/DesignProcessImage";
+import { cn } from "@/lib/utils";
 
 const containerClassName = "mx-auto w-full max-w-xl px-5 lg:max-w-6xl lg:px-10";
 
@@ -11,6 +16,7 @@ const designProcessImage = {
 
 const processSteps = [
   {
+    id: "stakeholder-alignment",
     number: "1.",
     title: "Stakeholder Alignment",
     icon: "/images/horison/design-process/users-round.svg",
@@ -21,6 +27,7 @@ const processSteps = [
     ],
   },
   {
+    id: "user-research",
     number: "2.",
     title: "User Research",
     icon: "/images/horison/design-process/user-search.svg",
@@ -31,6 +38,7 @@ const processSteps = [
     ],
   },
   {
+    id: "requirements-definition",
     number: "3.",
     title: "Requirements Definition",
     icon: "/images/horison/design-process/clipboard-check.svg",
@@ -41,6 +49,7 @@ const processSteps = [
     ],
   },
   {
+    id: "information-architecture",
     number: "4.",
     timelineTitle: "Information Architecture",
     title: "Information Architecture & Workflow Design",
@@ -52,6 +61,7 @@ const processSteps = [
     ],
   },
   {
+    id: "visual-design",
     number: "5.",
     timelineTitle: "Visual Design",
     title: "Interaction & Visual Design",
@@ -63,6 +73,7 @@ const processSteps = [
     ],
   },
   {
+    id: "validation",
     number: "6.",
     title: "Validation & Iteration",
     icon: "/images/horison/design-process/refresh-cw.svg",
@@ -73,6 +84,7 @@ const processSteps = [
     ],
   },
   {
+    id: "design-system-handoff",
     number: "7.",
     title: "Design System & Handoff",
     icon: "/images/horison/design-process/rocket.svg",
@@ -83,6 +95,16 @@ const processSteps = [
     ],
   },
 ] as const;
+
+const processHotspots: readonly DesignProcessHotspot[] = [
+  { href: "#stakeholder-alignment", label: "Stakeholder Alignment", left: 0, top: 20, width: 22, height: 34 },
+  { href: "#user-research", label: "User Research", left: 4, top: 56, width: 26, height: 40 },
+  { href: "#requirements-definition", label: "Requirements Definition", left: 22, top: 1, width: 30, height: 30 },
+  { href: "#information-architecture", label: "Information Architecture", left: 32, top: 56, width: 30, height: 40 },
+  { href: "#visual-design", label: "Visual Design", left: 54, top: 10, width: 22, height: 34 },
+  { href: "#validation", label: "Validation & Iteration", left: 62, top: 56, width: 28, height: 40 },
+  { href: "#design-system-handoff", label: "DS & Handoff", left: 76, top: 2, width: 24, height: 32 },
+];
 
 function MobileDesignProcessTimeline() {
   return (
@@ -111,7 +133,10 @@ function MobileDesignProcessTimeline() {
               aria-hidden
               className="absolute top-2 -left-11.25 z-10 size-4.75 rounded-full bg-accent-700"
             />
-            <div className="flex items-start gap-2">
+            <a
+              href={`#${step.id}`}
+              className={cn("flex items-start gap-2", designProcessStepLinkClassName)}
+            >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={step.icon}
@@ -124,7 +149,7 @@ function MobileDesignProcessTimeline() {
               <h3 className="font-cursive text-4xl text-gray-800">
                 {"timelineTitle" in step ? step.timelineTitle : step.title}
               </h3>
-            </div>
+            </a>
           </li>
         ))}
       </ol>
@@ -133,13 +158,17 @@ function MobileDesignProcessTimeline() {
 }
 
 function ProcessStepDetail({
+  id,
   number,
   title,
   icon,
   bullets,
 }: (typeof processSteps)[number]) {
   return (
-    <li className="relative isolate flex min-h-28 list-none items-start gap-6 lg:min-h-0">
+    <li
+      id={id}
+      className="relative isolate flex min-h-28 list-none items-start gap-6 lg:min-h-0"
+    >
       <p
         aria-hidden
         className="pointer-events-none absolute right-0 bottom-0 -z-10 text-9xl leading-none font-bold text-gray-200 lg:static lg:z-auto lg:text-5xl"
@@ -210,13 +239,13 @@ export function HorisonMarketingDesignProcess() {
       >
         <MobileDesignProcessTimeline />
 
-        <Image
+        <DesignProcessImage
           src={designProcessImage.src}
           alt={designProcessImage.alt}
           width={designProcessImage.width}
           height={designProcessImage.height}
           sizes="(max-width: 1023px) 100vw, 1120px"
-          className="hidden h-auto w-full rounded-2xl lg:block"
+          hotspots={processHotspots}
         />
 
         <ol className="mx-auto flex w-full max-w-2xl list-none flex-col gap-8 lg:gap-10">

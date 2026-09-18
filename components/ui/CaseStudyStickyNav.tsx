@@ -167,7 +167,7 @@ export function CaseStudyStickyNav({ items }: CaseStudyStickyNavProps) {
       <button
         type="button"
         className={cn(
-          "fixed top-60 right-0 z-30 size-10 rounded-l-lg bg-gray-100 p-2 text-gray-800 shadow-sticky-nav-mobile transition-[transform,opacity] duration-300 touch-pan-y motion-reduce:transition-none wide:hidden",
+          "fixed top-1/2 right-0 z-30 size-10 -translate-y-1/2 rounded-l-lg bg-gray-100 p-2 text-gray-800 shadow-sticky-nav-mobile transition-[transform,opacity] duration-300 touch-pan-y motion-reduce:transition-none wide:hidden",
           !visible && "pointer-events-none opacity-0",
           open && "pointer-events-none translate-x-full opacity-0",
         )}
@@ -184,7 +184,7 @@ export function CaseStudyStickyNav({ items }: CaseStudyStickyNavProps) {
       <nav
         id={panelId}
         className={cn(
-          "fixed top-60 right-0 z-30 flex w-max flex-col gap-4 rounded-l-2xl bg-gray-100 p-4 transition-[transform,opacity] duration-300 touch-pan-y motion-reduce:transition-none wide:hidden",
+          "fixed top-1/2 right-0 z-30 flex w-max -translate-y-1/2 flex-col gap-4 rounded-l-2xl bg-gray-100 p-4 transition-[transform,opacity] duration-300 touch-pan-y motion-reduce:transition-none wide:hidden",
           open && visible && "shadow-sticky-nav-mobile",
           (!visible || !open) && "pointer-events-none translate-x-full",
           !visible && "opacity-0",

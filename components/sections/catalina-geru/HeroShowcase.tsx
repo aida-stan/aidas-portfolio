@@ -11,8 +11,8 @@ const phones = [
     width: 448,
     height: 778,
     direction: "down" as const,
-    // Resting: bottom edge 56px from container bottom
-    className: "bottom-14 left-[-8%] z-0 w-[36%] lg:left-[5%] lg:w-[27%]",
+    // Resting: top edge flush with container top
+    className: "top-0 left-[-8%] z-0 w-[36%] lg:left-[5%] lg:w-[27%]",
   },
   {
     src: "/images/catalina-geru/project-entrance-animation/mobile-mockup-right.png",
@@ -20,8 +20,8 @@ const phones = [
     width: 446,
     height: 778,
     direction: "down" as const,
-    // Resting: bottom edge 56px from container bottom
-    className: "bottom-14 right-[-8%] z-0 w-[36%] lg:right-[5%] lg:w-[27%]",
+    // Resting: top edge flush with container top
+    className: "top-0 right-[-8%] z-0 w-[36%] lg:right-[5%] lg:w-[27%]",
   },
   {
     src: "/images/catalina-geru/project-entrance-animation/mobile-mockup-center.png",
@@ -29,9 +29,8 @@ const phones = [
     width: 446,
     height: 681,
     direction: "up" as const,
-    // Resting: 12px below logo (logo bottom = top-5+h-7 / lg:top-8+h-14)
-    className:
-      "left-1/2 top-[60px] z-10 w-[36%] -translate-x-1/2 lg:top-[100px] lg:w-[27%]",
+    // Resting: bottom edge flush with container bottom
+    className: "bottom-0 left-1/2 z-10 w-[36%] -translate-x-1/2 lg:w-[27%]",
   },
 ] as const;
 
@@ -110,7 +109,7 @@ export function CatalinaGeruHeroShowcase() {
 
   return (
     <section className="bg-white py-5 lg:py-12">
-      <div className="mx-auto w-full max-w-xl px-5 lg:max-w-6xl lg:px-10">
+      <div className="mx-auto w-full lg:max-w-6xl lg:px-10">
         <div
           ref={stageRef}
           className="relative aspect-436/330 overflow-hidden rounded-2xl bg-accent-50 sm:aspect-auto sm:h-[330px] lg:h-[580px]">

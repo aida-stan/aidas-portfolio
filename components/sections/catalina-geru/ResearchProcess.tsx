@@ -113,7 +113,7 @@ function BulletList({ children }: { children: ReactNode }) {
 
 export function CatalinaGeruResearchProcess() {
   return (
-    <section className="bg-white pb-20 lg:pb-24">
+    <section id="research" className="bg-white pb-20 lg:pb-24">
       <div className="flex w-full items-center gap-1 bg-accent-50 px-5 py-5 lg:w-fit lg:gap-3 lg:rounded-r-2xl lg:py-6 lg:pr-12 lg:pl-40">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img

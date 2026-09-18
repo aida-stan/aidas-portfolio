@@ -1,4 +1,9 @@
-import Image from "next/image";
+import {
+  DesignProcessImage,
+  designProcessStepLinkClassName,
+  type DesignProcessHotspot,
+} from "@/components/ui/DesignProcessImage";
+import { cn } from "@/lib/utils";
 
 const containerClassName = "mx-auto w-full max-w-xl px-5 lg:max-w-6xl lg:px-10";
 
@@ -11,36 +16,51 @@ const designProcessImage = {
 
 const processSteps = [
   {
+    id: "research",
     title: "Research",
     icon: "/images/catalina-geru/design-process/icon-search.svg",
     description: "Understand customers, study competitors & industry",
   },
   {
+    id: "strategy",
     title: "Strategy",
     icon: "/images/catalina-geru/design-process/icon-lightbulb.svg",
     description: "Define customer personas, user journeys, decide what to focus on & what not",
   },
   {
+    id: "wireframing",
     title: "Wireframing",
     icon: "/images/catalina-geru/design-process/icon-puzzle.svg",
     description: "Ideate, design & prototype",
   },
   {
+    id: "usability-testing",
     title: "Testing",
     icon: "/images/catalina-geru/design-process/icon-test-tube.svg",
     description: "User & stakeholder testing, catch any edge cases or blind spots",
   },
   {
+    id: "design",
     title: "Refinement",
     icon: "/images/catalina-geru/design-process/icon-sparkles.svg",
     description: "Polish designs, build beautiful UI, write final copy",
   },
   {
+    id: "implementation",
     title: "Implementation",
     icon: "/images/catalina-geru/design-process/icon-rocket.svg",
     description: "Handover to development, ensure they have all they need & assist where necessary",
   },
 ] as const;
+
+const processHotspots: readonly DesignProcessHotspot[] = [
+  { href: "#research", label: "Research", left: 0, top: 48, width: 22, height: 48 },
+  { href: "#strategy", label: "Strategy", left: 8, top: 2, width: 28, height: 42 },
+  { href: "#wireframing", label: "Wireframing", left: 24, top: 56, width: 32, height: 44 },
+  { href: "#usability-testing", label: "Testing", left: 38, top: 4, width: 26, height: 46 },
+  { href: "#design", label: "Refinement", left: 56, top: 50, width: 42, height: 48 },
+  { href: "#implementation", label: "Implementation", left: 66, top: 2, width: 34, height: 44 },
+];
 
 function MobileDesignProcessTimeline() {
   return (
@@ -66,19 +86,21 @@ function MobileDesignProcessTimeline() {
               aria-hidden
               className="absolute left-[-45px] top-2 size-[19px] rounded-full bg-accent-700"
             />
-            <div className="mb-1 flex items-center gap-2">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={step.icon}
-                alt=""
-                width={24}
-                height={24}
-                aria-hidden
-                className="size-6 shrink-0"
-              />
-              <h3 className="font-cursive text-4xl text-gray-800">{step.title}</h3>
-            </div>
-            <p className="text-base text-gray-500">{step.description}</p>
+            <a href={`#${step.id}`} className={cn("block", designProcessStepLinkClassName)}>
+              <div className="mb-1 flex items-center gap-2">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={step.icon}
+                  alt=""
+                  width={24}
+                  height={24}
+                  aria-hidden
+                  className="size-6 shrink-0"
+                />
+                <h3 className="font-cursive text-4xl text-gray-800">{step.title}</h3>
+              </div>
+              <p className="text-base text-gray-500">{step.description}</p>
+            </a>
           </li>
         ))}
       </ol>
@@ -119,13 +141,13 @@ export function CatalinaGeruDesignProcess() {
       <div className={`pt-8 lg:pt-12 ${containerClassName}`}>
         <MobileDesignProcessTimeline />
 
-        <Image
+        <DesignProcessImage
           src={designProcessImage.src}
           alt={designProcessImage.alt}
           width={designProcessImage.width}
           height={designProcessImage.height}
           sizes="(max-width: 1023px) 100vw, 1042px"
-          className="hidden h-auto w-full rounded-2xl lg:block"
+          hotspots={processHotspots}
         />
       </div>
     </section>

@@ -2,6 +2,8 @@
 
 import { createContext, useContext, useEffect, useRef, type ReactNode } from "react";
 import PhotoSwipeLightbox from "photoswipe/lightbox";
+import type PhotoSwipe from "photoswipe";
+import type { PhotoSwipeOptions } from "photoswipe";
 import "photoswipe/style.css";
 
 export type LightboxImage = {
@@ -33,15 +35,29 @@ type ImageLightboxGalleryProps =
       children: ReactNode;
     };
 
+function closeOnBackdropTap(this: PhotoSwipe, _point: unknown, event: PointerEvent) {
+  if (event.target instanceof Element && event.target.classList.contains("pswp__img")) {
+    this.element?.classList.toggle("pswp--ui-visible");
+    return;
+  }
+  this.close();
+}
+
+const sharedLightboxOptions: PhotoSwipeOptions = {
+  pswpModule: () => import("photoswipe"),
+  bgClickAction: "close",
+  tapAction: closeOnBackdropTap,
+};
+
 export function ImageLightboxGallery(props: ImageLightboxGalleryProps) {
   const openRef = useRef<(index: number) => void>(() => {});
 
   useEffect(() => {
     if ("galleryId" in props) {
       const lightbox = new PhotoSwipeLightbox({
+        ...sharedLightboxOptions,
         gallery: `#${props.galleryId}`,
         children: "a[data-pswp-width]",
-        pswpModule: () => import("photoswipe"),
       });
 
       lightbox.init();
@@ -53,13 +69,13 @@ export function ImageLightboxGallery(props: ImageLightboxGalleryProps) {
 
     const { items } = props;
     const lightbox = new PhotoSwipeLightbox({
+      ...sharedLightboxOptions,
       dataSource: items.map((item) => ({
         src: item.fullSrc,
         width: item.fullWidth,
         height: item.fullHeight,
         alt: item.alt,
       })),
-      pswpModule: () => import("photoswipe"),
     });
 
     lightbox.init();

@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { ProblemTitleBand } from "@/components/ui/ProblemTitleBand";
 import { cn } from "@/lib/utils";
 
 const containerClassName = "mx-auto w-full max-w-xl px-5 lg:max-w-6xl lg:px-10";
@@ -31,19 +31,7 @@ const problems = [
 export function HorisonMarketingProblem() {
   return (
     <section id="problem" className="overflow-visible bg-white pb-16 lg:pb-20">
-      <div className="overflow-visible bg-accent-50 py-6 lg:py-10">
-        <div className={cn("relative overflow-visible", containerClassName)}>
-          <h2 className="title-band-full">Problem</h2>
-          <Image
-            src="/images/horison/problem/problem-arrow.svg"
-            alt=""
-            width={181}
-            height={113}
-            className="pointer-events-none absolute top-4 left-60 hidden w-44.5 max-w-none lg:block"
-            aria-hidden
-          />
-        </div>
-      </div>
+      <ProblemTitleBand />
 
       <div
         className={cn(

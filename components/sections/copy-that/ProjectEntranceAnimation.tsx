@@ -126,7 +126,7 @@ export function CopyThatProjectEntranceAnimation() {
 
   return (
     <section className="bg-white py-5 lg:py-12">
-      <div className="mx-auto w-full max-w-xl px-5 lg:max-w-6xl lg:px-10">
+      <div className="mx-auto w-full lg:max-w-6xl lg:px-10">
         <div
           ref={stageRef}
           className="relative aspect-390/323 overflow-hidden rounded-2xl bg-accent-50 lg:aspect-auto lg:h-145"

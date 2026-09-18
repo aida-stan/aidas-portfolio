@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { ImageLightboxGallery } from "@/components/ui/ImageLightboxGallery";
+import { ProblemTitleBand } from "@/components/ui/ProblemTitleBand";
 import { TiltChip } from "@/components/ui/TiltChip";
 import { cn } from "@/lib/utils";
 
@@ -91,19 +92,7 @@ function BeforeScreenshot({
 export function CopyThatProblem() {
   return (
     <section id="problem" className="overflow-visible bg-white pb-16 lg:pb-20">
-      <div className="overflow-visible bg-accent-50 py-6 lg:py-10">
-        <div className={cn("relative overflow-visible", containerClassName)}>
-          <h2 className="title-band-full">Problem</h2>
-          <Image
-            src="/images/copy-that/problem/problem-arrow.svg"
-            alt=""
-            width={181}
-            height={113}
-            className="pointer-events-none absolute top-4 left-60 hidden w-44.5 max-w-none lg:block"
-            aria-hidden
-          />
-        </div>
-      </div>
+      <ProblemTitleBand />
 
       <div className={containerClassName}>
         <p className="mx-auto max-w-xl pt-8 body-copy lg:pt-12">

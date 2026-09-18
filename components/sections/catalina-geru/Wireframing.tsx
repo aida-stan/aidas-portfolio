@@ -199,7 +199,7 @@ function MobileWireframingTimeline() {
 
 export function CatalinaGeruWireframing() {
   return (
-    <section className="bg-white pb-12 lg:pb-20">
+    <section id="wireframing" className="bg-white pb-12 lg:pb-20">
       <div className="flex w-full items-center gap-1 bg-accent-50 px-5 py-5 lg:w-fit lg:gap-3 lg:rounded-r-2xl lg:py-6 lg:pr-12 lg:pl-40">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img

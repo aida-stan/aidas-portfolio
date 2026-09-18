@@ -66,7 +66,7 @@ function ProjectDetail({
 
 export function CopyThatHero() {
   return (
-    <section className="bg-white py-5 lg:pt-12 lg:pb-24">
+    <section className="bg-white pt-8 pb-5 lg:pt-12 lg:pb-24">
       <div className="mx-auto w-full max-w-xl px-5 lg:max-w-6xl lg:px-10">
         <div className="flex flex-col gap-8 lg:gap-9">
           <Image

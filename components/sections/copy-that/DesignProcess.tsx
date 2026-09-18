@@ -1,5 +1,11 @@
 import type { ReactNode } from "react";
-import Image from "next/image";
+
+import {
+  DesignProcessImage,
+  designProcessStepLinkClassName,
+  type DesignProcessHotspot,
+} from "@/components/ui/DesignProcessImage";
+import { cn } from "@/lib/utils";
 
 const containerClassName = "mx-auto w-full max-w-xl px-5 lg:max-w-6xl lg:px-10";
 
@@ -16,6 +22,7 @@ function Highlight({ children }: { children: ReactNode }) {
 
 const processSteps = [
   {
+    id: "rapid-audit",
     number: "1.",
     shortTitle: "Rapid Audit",
     title: "Rapid Audit & Funnel Context",
@@ -40,6 +47,7 @@ const processSteps = [
     ),
   },
   {
+    id: "competitive-research",
     number: "2.",
     shortTitle: "Competitive Research",
     title: "Focused Competitive Research",
@@ -65,6 +73,7 @@ const processSteps = [
     ),
   },
   {
+    id: "content-restructuring",
     number: "3.",
     shortTitle: "Content Restructuring",
     title: "Content Restructuring",
@@ -91,6 +100,7 @@ const processSteps = [
     ),
   },
   {
+    id: "visual-system",
     number: "4.",
     shortTitle: "Visual System & Assets",
     title: "Visual System & Asset Creation",
@@ -116,6 +126,7 @@ const processSteps = [
     ),
   },
   {
+    id: "responsive-design",
     number: "5.",
     shortTitle: "Responsive Design",
     title: "Responsive Design & Handoff",
@@ -142,6 +153,14 @@ const processSteps = [
   },
 ] as const;
 
+const processHotspots: readonly DesignProcessHotspot[] = [
+  { href: "#rapid-audit", label: "Rapid Audit", left: 0, top: 14, width: 22, height: 36 },
+  { href: "#competitive-research", label: "Competitive Research", left: 14, top: 52, width: 28, height: 42 },
+  { href: "#content-restructuring", label: "Content Restructuring", left: 34, top: 8, width: 30, height: 41 },
+  { href: "#visual-system", label: "Visual System & Assets creation", left: 48, top: 51, width: 42, height: 44 },
+  { href: "#responsive-design", label: "Responsive Design", left: 72, top: 10, width: 28, height: 38 },
+];
+
 function MobileDesignProcessTimeline() {
   return (
     <div className="relative -mx-5 pl-20 pr-5 lg:hidden">
@@ -157,7 +176,10 @@ function MobileDesignProcessTimeline() {
               aria-hidden
               className="absolute top-2 -left-11.25 size-4.75 rounded-full bg-accent-700"
             />
-            <div className="flex items-start gap-2">
+            <a
+              href={`#${step.id}`}
+              className={cn("flex items-start gap-2", designProcessStepLinkClassName)}
+            >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={step.icon}
@@ -170,7 +192,7 @@ function MobileDesignProcessTimeline() {
               <h3 className="font-cursive text-4xl text-gray-800">
                 {step.shortTitle}
               </h3>
-            </div>
+            </a>
           </li>
         ))}
       </ol>
@@ -179,6 +201,7 @@ function MobileDesignProcessTimeline() {
 }
 
 function ProcessStepDetail({
+  id,
   number,
   title,
   icon,
@@ -187,7 +210,10 @@ function ProcessStepDetail({
   description,
 }: (typeof processSteps)[number]) {
   return (
-    <li className="relative flex min-h-28 list-none items-start gap-6 lg:min-h-0">
+    <li
+      id={id}
+      className="relative flex min-h-28 list-none items-start gap-6 lg:min-h-0"
+    >
       <p
         aria-hidden
         className="pointer-events-none absolute right-0 bottom-0 text-[128px] leading-none font-bold text-gray-200 lg:static lg:text-5xl"
@@ -254,13 +280,13 @@ export function CopyThatDesignProcess() {
       >
         <MobileDesignProcessTimeline />
 
-        <Image
+        <DesignProcessImage
           src={designProcessImage.src}
           alt={designProcessImage.alt}
           width={designProcessImage.width}
           height={designProcessImage.height}
           sizes="(max-width: 1023px) 100vw, 1120px"
-          className="hidden h-auto w-full rounded-2xl lg:block"
+          hotspots={processHotspots}
         />
 
         <ol className="mx-auto flex w-full max-w-2xl list-none flex-col gap-8 lg:gap-10">
